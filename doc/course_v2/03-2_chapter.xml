@@ -542,6 +542,57 @@ ros2 run vision_basics depth_roi_demo_node --ros-args -p depth_mode:=median -p f
   <p><b>设计目标：</b>替代参考版 §3.2「目标检测器的选择」的 yolo_detection_example() 伪代码。真机跑通 YOLO 检测 + bbox 深度融合完整链路，并与 3D ROI 质心法实测对比——用真实数据回答「bbox 采样 vs 点云质心哪个更准」。</p>
 </callout>
 
+<h3>① 运行前要安装什么</h3>
+
+<p><b>依赖清单（只装一次）：</b></p>
+
+<table>
+  <colgroup><col width="180"/><col width="280"/><col width="140"/></colgroup>
+  <thead><tr><th background-color="light-gray">软件包</th><th background-color="light-gray">用途</th><th background-color="light-gray">安装状态</th></tr></thead>
+  <tbody>
+    <tr><td>ultralytics</td><td>YOLOv8 检测库（含模型加载/推理）</td><td>已装（8.2.73）</td></tr>
+    <tr><td>opencv-python (cv2)</td><td>图像读取/绘制/显示窗口</td><td>已装</td></tr>
+    <tr><td>numpy</td><td>深度统计 / 反投影矢量运算</td><td>已装</td></tr>
+    <tr><td>rclpy + sensor_msgs</td><td>ROS2 节点 / 图像话题订阅</td><td>已装（ROS2 Humble）</td></tr>
+    <tr><td>cv_bridge</td><td>ROS 图像消息 ↔ OpenCV 图像转换</td><td>已装</td></tr>
+  </tbody>
+</table>
+
+<p><b>如果 ultralytics 未安装：</b></p>
+
+<pre lang="bash"><code># 注意: 用 python3.10 (系统 ROS2 环境), 不用 python3 (Hermes venv 无 cv2)
+python3.10 -m pip install ultralytics</code></pre>
+
+<p><b>运行环境注意：</b>必须用 <code>python3.10</code>（ROS2 Humble 的系统 Python），不能用 <code>python3</code>。可视化需要图形界面，若 SSH 远程请先 <code>export DISPLAY=:0</code>。</p>
+
+<h3>② 模型放在哪里</h3>
+
+<p>程序按固定顺序在两个位置找 <code>yolov8n.pt</code>（6.3MB）：</p>
+
+<pre lang="text"><code>位置1 (优先): ~/Music/spark_humble/src/ros2_vision/vision_basics/model/yolov8n.pt
+位置2 (回退): ~/Music/spark_humble/install/vision_basics/share/vision_basics/model/yolov8n.pt</code></pre>
+
+<p><b>下载方法（三选一，与 04-1 课程一致）：</b></p>
+
+<pre lang="bash"><code># 方式 1: Python 自动下载 (最简单, 需科学上网)
+cd ~/Music/spark_humble/src/ros2_vision/vision_basics/model/
+python3.10 -c "from ultralytics import YOLO; YOLO('yolov8n.pt')"
+
+# 方式 2: wget 手动下载
+wget https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt
+
+# 方式 3: 从同学/老师处拷贝
+scp user@teacher-machine:/path/to/yolov8n.pt .
+
+# 验证下载成功
+ls -lh yolov8n.pt              # → 6.3MB
+python3.10 -c "from ultralytics import YOLO; m=YOLO('yolov8n.pt'); print(m.task)"
+# → detect</code></pre>
+
+<callout emoji="⚠️" background-color="light-red" border-color="red">
+  <p><b>模型不在 Git 里。</b>model/ 目录被 .gitignore 排除（模型文件太大不进 Git）。新环境 clone 仓库后需要手动下载模型，否则程序报 FileNotFoundError。</p>
+</callout>
+
 <h3>设计思想</h3>
 
 <table>
@@ -555,22 +606,45 @@ ros2 run vision_basics depth_roi_demo_node --ros-args -p depth_mode:=median -p f
   </tbody>
 </table>
 
-<h3>代码结构（带注释）</h3>
+<h3>④ 程序是怎么设计的</h3>
 
-<pre lang="python" caption="yolo_bbox_depth.py 结构"><code># 关键函数 1: bbox 内深度统计 (参考版 get_target_3d_from_bbox 的真机版)
-def depth_from_bbox(self, x1, y1, x2, y2):
-    """裁剪 bbox 区域深度 → 滤0(z>0.05) → mean/median/min 统计
-       注意: 深度图是毫米, 必须 /1000 转米"""
+<p>程序拆成三个层次，每层只做一件事，方便理解也方便改。</p>
 
-# 关键函数 2: 3D ROI 点云质心 (对照 depth_roi_demo.py 的思路)
+<p><b>第一层：模型定位（find_model）。</b>程序启动时先找模型文件。按源码目录优先、install 目录回退的顺序查找，找到就返回路径，找不到就报错提示去下载。这样新环境 clone 仓库后只需把模型放对位置即可运行。</p>
+
+<p><b>第二层：两个深度统计函数。</b>这是程序的核心，也是两种融合路线的直接对比。</p>
+
+<pre lang="python" caption="yolo_bbox_depth.py 核心函数"><code>def depth_from_bbox(self, x1, y1, x2, y2):
+    """路线A: bbox 采样 (参考版 get_target_3d_from_bbox 的真机版)
+       裁剪 bbox 矩形区域 → 滤0(z>0.05m) → 统计 mean/median/min
+       注意: 深度图 16UC1 毫米, 必须 /1000 转米"""
+
 def depth_from_roi(self):
-    """深度图反投影(彩色内参) → 3D ROI 裁剪 → 质心统计
-       ROI: X±0.2 / Y±0.5 / Z 0.1~1.5 (与 depth_roi_demo 同参数)"""
+    """路线B: 3D ROI 点云质心 (对照 depth_roi_demo.py 的思路)
+       深度图反投影(彩色内参 fx=605) → 3D 裁剪
+       ROI: X±0.2m / Y±0.5m / Z 0.1~1.5m → 质心统计"""</code></pre>
 
-# 主流程: process()
-#   YOLO 检测 → 只留 person(class 0) → 画 bbox
-#   bbox 统计 + ROI 统计 → 打印对比行 → 可视化窗口
-</code></pre>
+<p>两条路线的本质区别：<b>bbox 是 2D 矩形框</b>，在像素空间圈一个框，框里必然混入背景（人形不是矩形，四个角是墙/地面）；<b>ROI 是 3D 空间裁剪</b>，在相机坐标系里按 X/Y/Z 三个轴切出目标所在的立体区域，切得更精准。</p>
+
+<p><b>第三层：主流程（process）。</b>每个定时周期执行一次完整链路：取最新 RGB 和深度帧 → YOLO 推理 → 筛出 person（class 0）→ 画 bbox 和标注 → 分别算两条路线的深度 → 打印对比行 → 刷新可视化窗口。</p>
+
+<h3>⑤ 执行时的流程</h3>
+
+<pre lang="text"><code>程序启动
+  │
+  ├─ find_model() 找到 yolov8n.pt → YOLO 模型加载
+  ├─ 订阅 /camera/color/image_raw (RGB)    30Hz
+  ├─ 订阅 /camera/aligned_depth_to_color/image_raw (深度) 30Hz
+  │
+  └─ process() 每 1 秒执行一次
+       ├─ 1. 取最新 RGB 帧 + 深度帧 (若还没数据则等待)
+       ├─ 2. YOLO 推理: self.model(rgb, conf=0.45)
+       ├─ 3. 筛选: 只保留 class_id==0 (person) 的检测框
+       ├─ 4. 画 bbox 绿框 + 置信度标签
+       ├─ 5. depth_from_bbox(): bbox 内深度 → median
+       ├─ 6. depth_from_roi(): 全帧反投影 → 3D ROI → median
+       ├─ 7. 打印: [对比] bbox=Xm | roi3d=Ym | 差=Zcm
+       └─ 8. cv2.imshow 刷新窗口</code></pre>
 
 <h3>🔬 实测输出（2026-08-05 D435 + yolov8n 真机）</h3>
 
@@ -580,7 +654,33 @@ def depth_from_roi(self):
 [对比] bbox median=0.561m n=192  | roi3d median=0.383m n=23775 | 差=17.8cm
 [对比] bbox median=0.334m n=766  | roi3d median=0.425m n=21747 | 差=9.1cm</code></pre>
 
-<p><b>读数方法：</b>第一帧差 140cm 是因为 YOLO 框住远处的人（1.66m），而 3D ROI 切到了近处物体（0.26m）——两种框的「目标定义」不同。稳定场景差 17-22cm，说明 bbox 矩形框四角混入了背景，正是参考版「bbox 采样不如点云质心鲁棒」的实证。目标越近偏差越小（9.1cm）。</p>
+<h3>⑥ 结果怎么理解</h3>
+
+<p><b>先看终端对比行的三个数字：</b></p>
+
+<table>
+  <colgroup><col width="120"/><col width="260"/><col width="260"/></colgroup>
+  <thead><tr><th background-color="light-gray">字段</th><th background-color="light-gray">含义</th><th background-color="light-gray">怎么看</th></tr></thead>
+  <tbody>
+    <tr><td>bbox median</td><td>YOLO 框内深度中值</td><td>代表「检测框区域」的典型距离</td></tr>
+    <tr><td>roi3d median</td><td>3D ROI 内深度中值</td><td>代表「3D 空间裁剪区域」的典型距离</td></tr>
+    <tr><td>差</td><td>两条路线的深度偏差</td><td>偏差大说明目标定义不一致</td></tr>
+  </tbody>
+</table>
+
+<p><b>三种典型情况：</b></p>
+
+<p><b>情况 1：差 100cm 以上（如 140.2cm）。</b>YOLO 框住的是远处的人（1.66m），但 3D ROI 切到了近处的物体（0.26m）。两种框的「目标定义」不同——bbox 由语义识别决定（认准人形），ROI 由空间范围决定（认准 X/Y/Z 区域）。如果画面里人旁边有近处物体，两者就会指向不同目标。这说明：<b>单一融合路线可能跟错目标，真实系统需要两者结合。</b></p>
+
+<p><b>情况 2：稳定差 17-22cm（如 19.5 / 21.6 / 17.8cm）。</b>这是最常见的情况。目标稳定时两条路线都在跟同一个人，但 bbox 中值系统性偏大或偏小。原因：<b>bbox 矩形框的四角混入了背景</b>（人形不是矩形，框角落是墙或地面，深度更远或更近），拉偏了中值。这正是参考版 §3.1 说「bbox 采样不如点云质心鲁棒」的直接证据。</p>
+
+<p><b>情况 3：差 10cm 以内（如 9.1cm）。</b>目标离相机很近（0.33m）时，人占满画面，bbox 框四角的背景很少，两条路线结果接近。这说明：<b>目标越近、bbox 越紧贴目标，两种方法的差异越小。</b></p>
+
+<p><b>再看画面窗口：</b>绿框是 YOLO 检测框（带置信度和 bbox 中值深度），红点是 bbox 中心，蓝圈是 ROI 质心在 RGB 上的投影。两个标记点不重合是正常的——它们代表两种融合方法给出的「目标中心」位置。</p>
+
+<callout emoji="💡" background-color="light-blue" border-color="blue">
+  <p><b>教学结论：</b>bbox 融合快（检测器直接给框，无需 3D 裁剪），但深度不够干净（框混背景）；ROI 质心慢一点（要反投影+裁剪），但深度更可靠。完整跟随系统（following_control_node.py）里两者分工：YOLO 负责「认目标」，ROI 负责「量距离」。</p>
+</callout>
 
 <h3>⚠️ 常见坑（症状 + 原因 + 解决方案）</h3>
 
@@ -591,6 +691,7 @@ def depth_from_roi(self):
     <tr><td>深度全红或全黑</td><td>深度图 16UC1 毫米直接当米用</td><td><span background-color="light-green">/1000.0 转米（同 depth_roi_demo 坑 1）</span></td></tr>
     <tr><td>bbox 深度明显偏大/偏小</td><td>矩形框四角混入背景/近处物体</td><td><span background-color="light-green">改用 median 抗离群；或与 3D ROI 质心对比</span></td></tr>
     <tr><td>YOLO 检测不到人</td><td>conf 阈值过高 / 模型未下载</td><td><span background-color="light-green">conf=0.45 默认；确认 model/yolov8n.pt 存在</span></td></tr>
+    <tr><td>FileNotFoundError 模型</td><td>模型没放对位置（不在 Git 里）</td><td><span background-color="light-green">按②小节下载到 model/ 目录</span></td></tr>
   </tbody>
 </table>
 
