@@ -17,6 +17,7 @@
 import sys
 import os
 import time
+import threading
 import numpy as np
 import cv2
 import rclpy
@@ -161,16 +162,30 @@ class TemporalFilterNode(Node):
         self.frames = 0
         self.start_t = time.time()
 
+        # 可视化: 独立线程显示, 避免 imshow/waitKey 阻塞 ROS 回调
+        self._vis_frame = None       # 待显示帧 (主线程画, 显示线程取)
+        self._vis_lock = threading.Lock()
+        self._vis_thread = threading.Thread(target=self._vis_loop, daemon=True)
+        self._vis_thread.start()
+
         self.get_logger().info('时序滤波演示启动 — 请让目标在相机前移动')
         self.create_timer(0.5, self.process)
 
     def cb_depth(self, msg):
-        # 16UC1 毫米 → 米 (关键: 不 /1000 深度全错)
-        self.depth = self.bridge.imgmsg_to_cv2(msg, '32FC1') / 1000.0
+        # 只缓存原始 msg, 不做转换 (转换挪到 process 里, 0.5s一次)
+        self._depth_msg = msg
 
     def process(self):
-        if self.depth is None:
+        # 优先用缓存的 msg 转换; 若已直接赋值 depth 则直接用
+        if not hasattr(self, '_depth_msg') and self.depth is None:
             return
+        if hasattr(self, '_depth_msg'):
+            try:
+                self.depth = self.bridge.imgmsg_to_cv2(
+                    self._depth_msg, '32FC1') / 1000.0
+            except Exception as e:
+                print(f'[转换异常] {e}')
+                return
         self.frames += 1
 
         # 1. 提取观测 (中心区域中值, 真实噪声) + 采样块坐标
@@ -191,7 +206,7 @@ class TemporalFilterNode(Node):
         self.kal_hist.append(kal)
 
         # 4. 可视化: 深度热力图 + 采样区域绿框 + 三通道数值
-        self.show(self.depth, box, raw, ema, kal)
+        self.render(self.depth, box, raw, ema, kal)
 
         # 5. 每 2 帧打印一行
         if self.frames % 2 == 0:
@@ -209,12 +224,8 @@ class TemporalFilterNode(Node):
                   f'ema={e.std():.3f}  kalman={k.std():.3f}  '
                   f'(越小越稳)')
 
-    def show(self, depth_m, box, raw, ema, kal):
-        """可视化: 深度热力图 + 采样区域绿框 + 数值叠加
-
-        depth_m: 深度图(米), box: (y0,y1,x0,x1) 采样块
-        深度 → JET 热力图: 0~3m 映射到蓝→红 (近蓝远红)
-        """
+    def render(self, depth_m, box, raw, ema, kal):
+        """渲染一帧 (轻量, 只画图不显示) — 显示交给 _vis_loop 线程"""
         # 深度(米) → 0~255 热力图 (clip 到 0~3m, 与 depth_roi_demo 一致)
         d = np.clip(depth_m, 0, 3.0) / 3.0 * 255.0
         vis = cv2.applyColorMap(d.astype(np.uint8), cv2.COLORMAP_JET)
@@ -232,9 +243,20 @@ class TemporalFilterNode(Node):
         cv2.putText(vis, txt, (10, 25), cv2.FONT_HERSHEY_SIMPLEX,
                     0.6, (255, 255, 255), 2)
 
+        # 缓存帧, 显示线程取走 (加锁避免竞态)
+        with self._vis_lock:
+            self._vis_frame = vis
+
+    def _vis_loop(self):
+        """独立显示线程: 只做 imshow + waitKey, 不阻塞 ROS 回调"""
         cv2.namedWindow('depth_temporal_filter', cv2.WINDOW_NORMAL)
-        cv2.imshow('depth_temporal_filter', vis)
-        cv2.waitKey(1)
+        while True:
+            with self._vis_lock:
+                frame = self._vis_frame
+                self._vis_frame = None
+            if frame is not None:
+                cv2.imshow('depth_temporal_filter', frame)
+            cv2.waitKey(50)          # 20fps 显示节奏, 卡顿不会拖累回调
 
 
 def main():
