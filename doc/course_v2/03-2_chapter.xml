@@ -859,10 +859,45 @@ ros2 launch camera_driver_transfer d435.launch.py
 
 # 终端 2: 运行时序滤波对比 (需图形界面, SSH远程先 export DISPLAY=:0)
 cd ~/Music/spark_humble/src/ros2_vision/vision_basics
+
+# 方式 A: 默认模式 — 自动跳块 (展示"找有效深度区域"逻辑)
 python3.10 vision_basics/depth_temporal_filter.py
+
+# 方式 B: 固定中心采样 — 绿框不乱跳, 专门演示滤波效果 (推荐教学)
+python3.10 vision_basics/depth_temporal_filter.py --fix-center
 
 # 在相机前缓慢移动手/身体, 观察:
 # 每2帧一行 raw/ema/kalman 数值, 每20帧一行标准差对比</code></pre>
+
+<p><b>两种模式怎么选：</b></p>
+
+<table>
+  <colgroup><col width="180"/><col width="230"/><col width="210"/></colgroup>
+  <thead><tr><th background-color="light-gray">模式</th><th background-color="light-gray">绿框行为</th><th background-color="light-gray">适合演示</th></tr></thead>
+  <tbody>
+    <tr><td>默认（自动跳块）</td><td>跳到有效深度最多的位置</td><td>展示 extract_center_depth 的空间选择逻辑</td></tr>
+    <tr><td><span background-color="light-green">--fix-center</span></td><td>固定在画面中心，不乱跳</td><td><span background-color="light-green">纯粹看滤波效果（推荐教学）</span></td></tr>
+  </tbody>
+</table>
+
+<h3>🎯 怎么演示才能看到滤波的作用（重要！）</h3>
+
+<p><b>误区：</b>在相机前快速摆手、晃动物体——数值剧烈变化是「真实运动」，滤波器<b>本就不该</b>滤掉真实运动（否则目标真动了机器人不反应）。所以这样操作只会看到数值乱跳，看不到滤波。</p>
+
+<p><b>正确演示步骤（配合 --fix-center 模式）：</b></p>
+
+<pre lang="text"><code>第1步: 启动 --fix-center 模式, 把一只手停在画面中心的绿框里, 别动
+第2步: 盯住顶部数值 — 手明明没动, raw 却在 ±5cm 范围跳 (这就是相机噪声)
+第3步: 对比 ema/kalman — 它们几乎不动, 把噪声压平了 ← 滤波的作用!
+第4步: 手慢慢靠近相机 (真实运动) — 三通道一起下降, ema/kalman 略滞后
+第5步: 手快速抽出绿框 — raw 立刻跳回背景深度, ema/kalman 平滑过渡
+
+结论: 滤波压掉的是「手没动但数值在跳」的噪声,
+      保留的是「手真的在动」的信号。</code></pre>
+
+<callout emoji="💡" background-color="light-blue" border-color="blue">
+  <p><b>一句话总结：</b>绿框摆动是「空间选择」在找目标，数值平滑是「时间滤波」在降噪——两个独立环节。看滤波效果，只看顶部数值，不看绿框。</p>
+</callout>
 
 <p><b>可视化窗口说明（depth_temporal_filter 窗口）：</b></p>
 

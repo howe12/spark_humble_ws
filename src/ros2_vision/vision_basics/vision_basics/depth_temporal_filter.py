@@ -95,11 +95,12 @@ class KalmanDepthFilter:
 
 
 # ============ 观测值提取: 中心区域深度中值 ============
-def extract_center_depth(depth_img_m, size=80):
+def extract_center_depth(depth_img_m, size=80, fix_center=False):
     """取深度图中心区域的深度中值作为观测
 
     用中值而非均值: 抗边缘/反光离群点 (与 depth_roi_demo 的 median 思想一致)
-    中心区域若无效(全是0), 自动向外扩大到全图, 取有效点最多的块
+    fix_center=True  : 固定中心块采样 (演示滤波用, 绿框不乱跳)
+    fix_center=False : 中心无效时自动向外扫描, 取有效点最多的块
     返回 (depth, (y0,y1,x0,x1)) — 第二项是采样块坐标, 用于可视化
     整帧无效返回 (None, None)
     """
@@ -110,11 +111,18 @@ def extract_center_depth(depth_img_m, size=80):
         valid = c[(c > 0.05) & (c < 3.0)]     # 滤0 + 滤超量程
         return len(valid), valid
 
-    # 先试中心 (80×80)
+    # 中心 (80×80)
     box = (h//2 - size//2, h//2 + size//2, w//2 - size//2, w//2 + size//2)
     n, valid = block_stat(*box)
+
+    # fix_center=True 时不做扫描, 直接返回中心 (即使有效点少)
+    if fix_center:
+        if n < size * size * 0.15:            # 中心几乎全无效才放弃
+            return None, None
+        return float(np.median(valid)), box
+
+    # fix_center=False: 中心无效 → 逐块扫描, 找有效点最多的 80×80 块
     if n < size * size * 0.3:
-        # 中心无效 → 逐块扫描, 找有效点最多的 80×80 块
         best_n, best_valid, best_box = 0, None, None
         for y0 in range(0, h - size, size // 2):
             for x0 in range(0, w - size, size // 2):
@@ -133,10 +141,11 @@ def extract_center_depth(depth_img_m, size=80):
 
 # ============ ROS2 节点 ============
 class TemporalFilterNode(Node):
-    def __init__(self):
+    def __init__(self, fix_center=False):
         super().__init__('depth_temporal_filter')
         self.bridge = CvBridge()
         self.depth = None
+        self.fix_center = fix_center
 
         self.create_subscription(
             Image, '/camera/aligned_depth_to_color/image_raw',
@@ -165,7 +174,7 @@ class TemporalFilterNode(Node):
         self.frames += 1
 
         # 1. 提取观测 (中心区域中值, 真实噪声) + 采样块坐标
-        obs, box = extract_center_depth(self.depth)
+        obs, box = extract_center_depth(self.depth, fix_center=self.fix_center)
         if obs is None:
             return
 
@@ -229,8 +238,13 @@ class TemporalFilterNode(Node):
 
 
 def main():
+    # --fix-center: 固定中心采样(演示滤波), 默认自动跳块
+    fix_center = '--fix-center' in sys.argv
+
     rclpy.init()
-    node = TemporalFilterNode()
+    node = TemporalFilterNode(fix_center=fix_center)
+    if fix_center:
+        node.get_logger().info('固定中心采样模式 — 绿框固定在画面中心, 便于观察滤波')
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:
