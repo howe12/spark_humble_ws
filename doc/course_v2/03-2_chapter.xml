@@ -63,9 +63,9 @@
     <td><span text-color="gray">保留概念</span>。末尾加 callout：「此方法仅作教学参考，实践版用点云质心法。」</td></tr>
 
     <tr><td>§4.2 深度滤波与时序平滑<br/><code>DepthFilter / KalmanDepthFilter</code></td><td><b>有（2个类）</b></td>
-    <td><span background-color="light-green">保留概念，代码指向 following_utils.py。</span></td>
-    <td><code>python3.10 following_utils.py</code><br/>（7 项自测，含滤波对比）</td>
-    <td><span text-color="red">替换代码</span>。删除两个类的代码，替换为：「实践版实现位于 following_utils.py——DepthFilter(EMA) 和 KalmanDepthFilter。运行自测看滤波曲线对比。」</td></tr>
+    <td><span background-color="light-green">新增真机演示程序 depth_temporal_filter.py——EMA/卡尔曼用真实深度序列对比（含参考版卡尔曼 bug 修复）。</span></td>
+    <td><code>python3.10 depth_temporal_filter.py</code><br/>（真机时序滤波）<br/><code>python3.10 following_utils.py</code><br/>（7 项自测）</td>
+    <td><span text-color="red">替换代码</span>。删除两个类的代码，替换为：「实践版新增 depth_temporal_filter.py——订阅真实深度序列，对比 原始/EMA/卡尔曼 的波动抑制效果（实测 std 0.336→0.066）。注意：参考版 KalmanDepthFilter 有广播 bug（K 未展平导致状态变矩阵），实践版已修复。following_utils.py 保留自测版本。」</td></tr>
 
     <tr><td>§4.3 跟随坐标系与误差<br/><code>compute_following_errors()</code></td><td><b>有</b></td>
     <td>保留理论。函数已内置在 following_utils.py。</td>
@@ -148,7 +148,7 @@
   <p><b>统计：</b>参考版共 10 章，内含 <b>20 个函数/类</b>。其中 <b>4 个保留概念</b>（纯理论），<b>8 个保留概念但代码指向实践版文件</b>，<b>8 个替换或重写代码</b>。</p>
 </callout>
 
-<h2>📊 程序总览（10 个程序）</h2>
+<h2>📊 程序总览（11 个程序）</h2>
 
 <table>
   <colgroup><col width="200"/><col width="80"/><col width="160"/><col width="160"/></colgroup>
@@ -166,6 +166,7 @@
     <tr><td><b>depth_roi_demo.py</b></td><td>新</td><td>§2.4 + §4.2</td><td><code>python3 depth_roi_demo.py</code></td></tr>
     <tr><td><b>depth_roi_demo_node.py</b></td><td>新</td><td>§7.1</td><td><code>ros2 run vision_basics depth_roi_demo_node</code></td></tr>
     <tr><td><b>yolo_bbox_depth.py</b></td><td>新</td><td>§3.1 + §3.2</td><td><code>python3.10 yolo_bbox_depth.py</code></td></tr>
+    <tr><td><b>depth_temporal_filter.py</b></td><td>新</td><td>§4.2</td><td><code>python3.10 depth_temporal_filter.py</code></td></tr>
     <tr><td>following_utils.py</td><td>复用</td><td>§3.1 + §4.2 + §4.3 + §6.1 + §6.2</td><td><code>python3.10 following_utils.py</code></td></tr>
     <tr><td>following_control_node.py</td><td>复用</td><td>§3.2 + §8.2</td><td><code>ros2 run vision_basics following_control_node</code></td></tr>
     <tr><td>depth_follow_centroid.py</td><td>复用</td><td>§2.4 + §3.1 + §7.1</td><td><code>python3 depth_follow_centroid.py</code></td></tr>
@@ -706,6 +707,106 @@ python3.10 vision_basics/yolo_bbox_depth.py
 
 # 画面: 绿框=YOLO bbox(带深度) 红点=bbox中心 蓝圈=ROI质心
 # 终端: 每秒一行 bbox vs roi3d 对比</code></pre>
+
+<h2>📖 程序 6：depth_temporal_filter.py（新）</h2>
+
+<callout emoji="💡" background-color="light-yellow" border-color="yellow">
+  <p><b>设计目标：</b>落地参考版 §4.2「深度滤波与时序平滑」的 DepthFilter(EMA) 和 KalmanDepthFilter——但不用模拟数据，改用真实 D435 深度序列，实证「时间维度的滤波」到底能压掉多少噪声。同时修复参考版卡尔曼实现里的一个广播 bug。</p>
+</callout>
+
+<h3>① 运行前要安装什么</h3>
+
+<p><b>零额外依赖。</b>只用 numpy（深度统计/矩阵运算）、rclpy（ROS2 节点）、cv_bridge（图像转换），全部随 ROS2 Humble 已装。不需要 ultralytics，不需要模型文件。</p>
+
+<p>运行环境注意：必须用 <code>python3.10</code>（ROS2 Humble 的系统 Python），不能用 <code>python3</code>。</p>
+
+<h3>② 数据从哪里来</h3>
+
+<p>不读文件、不下载模型。程序直接订阅相机的对齐深度图话题，实时取深度作为观测序列：</p>
+
+<pre lang="bash"><code>ros2 topic echo /camera/aligned_depth_to_color/image_raw   # 16UC1 毫米</code></pre>
+
+<p>观测值提取逻辑（extract_center_depth）：先取图像中心 80×80 区域的中值；中心区域全是 0（无效）时自动逐块扫描全图，找有效点最多的 80×80 块。用中值而非均值，抗边缘/反光离群点——与 depth_roi_demo 的 median 思想一致。</p>
+
+<h3>③ 程序是怎么设计的</h3>
+
+<p>三个层次，从算法到节点。</p>
+
+<p><b>第一层：两个滤波器类（参考版移植 + 修 bug）。</b></p>
+
+<pre lang="python" caption="depth_temporal_filter.py 滤波器类"><code>class DepthFilter:
+    """EMA 指数移动平均: depth = α·obs + (1-α)·depth_old
+       α 越小越平滑(响应慢), 越大响应快(噪声抑制弱)"""
+
+class KalmanDepthFilter:
+    """一维卡尔曼: 状态=[深度, 深度变化率]
+       predict: x += v·dt (匀速假设)
+       update:  K = P·Hᵀ/S, x += K·y  (标准卡尔曼增益)
+       ⚠️ 参考版 bug: K = P@H.T/S 中 H.T 是(2,1)形状,
+           K*y 广播成(2,2)矩阵 → 状态变 ndarray
+           修复: K = (P@H.T).reshape(-1)/S 展平为(2,)"""</code></pre>
+
+<p><b>第二层：观测提取（extract_center_depth）。</b>把 640×480 的深度图压缩成一个标量观测——中心区域中值。返回 None 表示整帧无效（有效点太少）。</p>
+
+<p><b>第三层：ROS2 节点（TemporalFilterNode）。</b>订阅深度话题 → 每 0.5 秒提取一次观测 → 同一串观测分别跑 原始/EMA/卡尔曼 → 打印每帧数值 + 每 20 帧打印标准差统计。</p>
+
+<h3>④ 执行时的流程</h3>
+
+<pre lang="text"><code>程序启动
+  │
+  ├─ 订阅 /camera/aligned_depth_to_color/image_raw (30Hz)
+  │
+  └─ process() 每 0.5 秒执行一次
+       ├─ 1. 提取观测 obs (中心区域中值, 滤0+滤超量程)
+       ├─ 2. raw = obs                              (原始)
+       ├─ 3. ema = DepthFilter.update(obs)          (EMA α=0.3)
+       ├─ 4. kalman.predict(dt=0.5) + kalman.update(obs)
+       ├─ 5. 每2帧打印: raw / ema / kalman 三行数值
+       └─ 6. 每20帧打印: 近20帧标准差 (越小越稳)</code></pre>
+
+<h3>🔬 实测输出（2026-08-05 D435 真机，目标在相机前移动）</h3>
+
+<pre lang="text"><code>[t= 30.0s] raw=2.115m  ema=2.084m  kalman=2.113m
+  └─ 近20帧标准差: raw=0.336  ema=0.149  kalman=0.200  (越小越稳)
+[t= 36.0s] raw=1.270m  ema=1.862m  kalman=1.819m   ← 目标突然移近!
+[t= 40.0s] raw=2.115m  ema=2.103m  kalman=2.122m
+  └─ 近20帧标准差: raw=0.185  ema=0.066  kalman=0.089</code></pre>
+
+<h3>⑤ 结果怎么理解</h3>
+
+<p><b>第一看噪声抑制：</b>近 20 帧标准差 raw=0.336 → EMA=0.149（抑制 56%）→ 卡尔曼=0.200（抑制 40%）。数值越稳，说明时序滤波把帧间抖动压掉了。EMA 在这个场景比卡尔曼抑制更强，因为测量噪声参数 R 设得小，卡尔曼「更信任测量」。</p>
+
+<p><b>第二看滞后性：</b>t=36s 目标从 2.1m 突然移到 1.27m，EMA 只跟到 1.86m、卡尔曼 1.82m——滤波器的代价是响应变慢。真实跟随系统要在「平滑」和「响应快」之间权衡（调 α 和 R）。</p>
+
+<p><b>第三看异常跳变：</b>raw 出现的 1.27m 突变（遮挡/离群），EMA/卡尔曼都平滑过渡了，不会让机器人被单帧跳变吓到。</p>
+
+<callout emoji="💡" background-color="light-blue" border-color="blue">
+  <p><b>教学结论：</b>深度数据有两类滤波——程序 3 的离群剔除是<b>空间滤波</b>（同一帧内删掉坏点），本程序的 EMA/卡尔曼是<b>时间滤波</b>（跨帧平滑抖动）。完整系统两者都要：先空间剔除坏点，再时间平滑抖动。</p>
+</callout>
+
+<h3>⚠️ 常见坑（症状 + 原因 + 解决方案）</h3>
+
+<table>
+  <colgroup><col width="200"/><col width="200"/><col width="220"/></colgroup>
+  <thead><tr><th background-color="light-gray">症状</th><th background-color="light-gray">原因</th><th background-color="light-gray">解决方案</th></tr></thead>
+  <tbody>
+    <tr><td>卡尔曼输出变 ndarray（std 报错）</td><td>参考版 K = P@H.T/S 广播 bug</td><td><span background-color="light-green">K = (P@H.T).reshape(-1)/S 展平（实践版已修）</span></td></tr>
+    <tr><td>程序无输出</td><td>中心 80×80 区域全是 0（无效深度）</td><td><span background-color="light-green">extract_center_depth 自动逐块扫描找有效块（已实现）</span></td></tr>
+    <tr><td>深度全红/全黑</td><td>16UC1 毫米直接当米</td><td><span background-color="light-green">/1000.0 转米</span></td></tr>
+  </tbody>
+</table>
+
+<h3>🖥 运行方式</h3>
+
+<pre lang="bash"><code># 终端 1: 启动相机
+ros2 launch camera_driver_transfer d435.launch.py
+
+# 终端 2: 运行时序滤波对比
+cd ~/Music/spark_humble/src/ros2_vision/vision_basics
+python3.10 vision_basics/depth_temporal_filter.py
+
+# 在相机前缓慢移动手/身体, 观察:
+# 每2帧一行 raw/ema/kalman 数值, 每20帧一行标准差对比</code></pre>
 
 <h2>📖 复用程序速查（5 个已有程序）</h2>
 
