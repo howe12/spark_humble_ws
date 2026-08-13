@@ -18,6 +18,7 @@ import sys
 import os
 import time
 import numpy as np
+import cv2
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
@@ -99,7 +100,8 @@ def extract_center_depth(depth_img_m, size=80):
 
     用中值而非均值: 抗边缘/反光离群点 (与 depth_roi_demo 的 median 思想一致)
     中心区域若无效(全是0), 自动向外扩大到全图, 取有效点最多的块
-    返回 None 表示整帧都无效
+    返回 (depth, (y0,y1,x0,x1)) — 第二项是采样块坐标, 用于可视化
+    整帧无效返回 (None, None)
     """
     h, w = depth_img_m.shape
 
@@ -109,23 +111,24 @@ def extract_center_depth(depth_img_m, size=80):
         return len(valid), valid
 
     # 先试中心 (80×80)
-    n, valid = block_stat(h//2 - size//2, h//2 + size//2,
-                          w//2 - size//2, w//2 + size//2)
+    box = (h//2 - size//2, h//2 + size//2, w//2 - size//2, w//2 + size//2)
+    n, valid = block_stat(*box)
     if n < size * size * 0.3:
         # 中心无效 → 逐块扫描, 找有效点最多的 80×80 块
-        best_n, best_valid = 0, None
+        best_n, best_valid, best_box = 0, None, None
         for y0 in range(0, h - size, size // 2):
             for x0 in range(0, w - size, size // 2):
-                n2, v2 = block_stat(y0, y0 + size, x0, x0 + size)
+                b2 = (y0, y0 + size, x0, x0 + size)
+                n2, v2 = block_stat(*b2)
                 if n2 > best_n:
-                    best_n, best_valid = n2, v2
-        n, valid = best_n, best_valid
+                    best_n, best_valid, best_box = n2, v2, b2
+        n, valid, box = best_n, best_valid, best_box
         if best_valid is None:
-            return None
+            return None, None
 
     if n < size * size * 0.15:                # 整帧有效点太少
-        return None
-    return float(np.median(valid))
+        return None, None
+    return float(np.median(valid)), box
 
 
 # ============ ROS2 节点 ============
@@ -161,8 +164,8 @@ class TemporalFilterNode(Node):
             return
         self.frames += 1
 
-        # 1. 提取观测 (中心区域中值, 真实噪声)
-        obs = extract_center_depth(self.depth)
+        # 1. 提取观测 (中心区域中值, 真实噪声) + 采样块坐标
+        obs, box = extract_center_depth(self.depth)
         if obs is None:
             return
 
@@ -178,13 +181,16 @@ class TemporalFilterNode(Node):
         self.ema_hist.append(ema)
         self.kal_hist.append(kal)
 
-        # 4. 每 2 帧打印一行
+        # 4. 可视化: 深度热力图 + 采样区域绿框 + 三通道数值
+        self.show(self.depth, box, raw, ema, kal)
+
+        # 5. 每 2 帧打印一行
         if self.frames % 2 == 0:
             t = time.time() - self.start_t
             print(f'[t={t:5.1f}s] raw={raw:.3f}m  ema={ema:.3f}m  '
                   f'kalman={kal:.3f}m')
 
-        # 5. 每 20 帧打印波动统计 (标准差越小越稳)
+        # 6. 每 20 帧打印波动统计 (标准差越小越稳)
         if self.frames % 20 == 0:
             n = 20
             r = np.array(self.raw_hist[-n:])
@@ -193,6 +199,33 @@ class TemporalFilterNode(Node):
             print(f'  └─ 近{n}帧标准差: raw={r.std():.3f}  '
                   f'ema={e.std():.3f}  kalman={k.std():.3f}  '
                   f'(越小越稳)')
+
+    def show(self, depth_m, box, raw, ema, kal):
+        """可视化: 深度热力图 + 采样区域绿框 + 数值叠加
+
+        depth_m: 深度图(米), box: (y0,y1,x0,x1) 采样块
+        深度 → JET 热力图: 0~3m 映射到蓝→红 (近蓝远红)
+        """
+        # 深度(米) → 0~255 热力图 (clip 到 0~3m, 与 depth_roi_demo 一致)
+        d = np.clip(depth_m, 0, 3.0) / 3.0 * 255.0
+        vis = cv2.applyColorMap(d.astype(np.uint8), cv2.COLORMAP_JET)
+
+        # 画采样区域绿框 + 中心十字
+        y0, y1, x0, x1 = box
+        cv2.rectangle(vis, (x0, y0), (x1, y1), (0, 255, 0), 2)
+        ccx, ccy = (x0 + x1) // 2, (y0 + y1) // 2
+        cv2.circle(vis, (ccx, ccy), 4, (255, 255, 255), -1)
+        cv2.line(vis, (ccx - 12, ccy), (ccx + 12, ccy), (255, 255, 255), 1)
+        cv2.line(vis, (ccx, ccy - 12), (ccx, ccy + 12), (255, 255, 255), 1)
+
+        # 顶部叠加三通道数值
+        txt = f'raw={raw:.2f}m  ema={ema:.2f}m  kalman={kal:.2f}m'
+        cv2.putText(vis, txt, (10, 25), cv2.FONT_HERSHEY_SIMPLEX,
+                    0.6, (255, 255, 255), 2)
+
+        cv2.namedWindow('depth_temporal_filter', cv2.WINDOW_NORMAL)
+        cv2.imshow('depth_temporal_filter', vis)
+        cv2.waitKey(1)
 
 
 def main():
@@ -203,6 +236,7 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        cv2.destroyAllWindows()
         rclpy.shutdown()
 
 

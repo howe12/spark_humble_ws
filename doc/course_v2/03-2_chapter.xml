@@ -857,12 +857,29 @@ class KalmanDepthFilter:
 <pre lang="bash"><code># 终端 1: 启动相机
 ros2 launch camera_driver_transfer d435.launch.py
 
-# 终端 2: 运行时序滤波对比
+# 终端 2: 运行时序滤波对比 (需图形界面, SSH远程先 export DISPLAY=:0)
 cd ~/Music/spark_humble/src/ros2_vision/vision_basics
 python3.10 vision_basics/depth_temporal_filter.py
 
 # 在相机前缓慢移动手/身体, 观察:
 # 每2帧一行 raw/ema/kalman 数值, 每20帧一行标准差对比</code></pre>
+
+<p><b>可视化窗口说明（depth_temporal_filter 窗口）：</b></p>
+
+<table>
+  <colgroup><col width="130"/><col width="280"/><col width="210"/></colgroup>
+  <thead><tr><th background-color="light-gray">画面元素</th><th background-color="light-gray">含义</th><th background-color="light-gray">怎么用</th></tr></thead>
+  <tbody>
+    <tr><td>背景热力图</td><td>深度图 JET 伪彩色（近蓝远红，0~3m）</td><td>一眼看出场景哪些区域有有效深度</td></tr>
+    <tr><td><span text-color="green">绿色方框</span></td><td>当前采样区域（默认中心 80×80，无效自动换块）</td><td>确认「深度是从画面哪里取的」</td></tr>
+    <tr><td>白色十字</td><td>采样块中心</td><td>目标应尽量对准这里</td></tr>
+    <tr><td>顶部数值</td><td>raw / ema / kalman 三通道实时深度</td><td>看目标移动时数值怎么变化</td></tr>
+  </tbody>
+</table>
+
+<callout emoji="💡" background-color="light-blue" border-color="blue">
+  <p><b>可视化教学点：</b>把目标（手/身体）移到画面边缘，绿色方框会<b>自动跳到有效深度最多的位置</b>——直观展示 extract_center_depth 的「中心无效→逐块扫描」逻辑。目标正对中心时，绿框回到中心，三通道数值最稳定。</p>
+</callout>
 
 <h2>📖 复用程序速查（5 个已有程序）</h2>
 
