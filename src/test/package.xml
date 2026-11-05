@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>d435_acceptance_test</name>
+  <version>1.0.0</version>
+  <description>D435 三维视觉深度摄像头验收测试（最小/最大深度距离、分辨率、帧率、FOV、RGB 2MP）</description>
+  <maintainer email="spark@localhost">spark</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <exec_depend>python3-numpy</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
