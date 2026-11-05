@@ -169,7 +169,25 @@ class TemporalFilterNode(Node):
         self._vis_thread.start()
 
         self.get_logger().info('时序滤波演示启动 — 请让目标在相机前移动')
+        # 每 0.5s 检查一次是否有数据, 无数据时提示 (便于排查)
         self.create_timer(0.5, self.process)
+        self._no_data_ticks = 0
+        self.create_timer(2.0, self._check_alive)
+
+    def _check_alive(self):
+        """每 2s 检查: 若从未收到数据, 打印提示 (区分相机问题 vs 程序问题)"""
+        if not hasattr(self, '_depth_msg') and self.depth is None:
+            self._no_data_ticks += 1
+            if self._no_data_ticks == 1:
+                self.get_logger().warn(
+                    '未收到深度数据! 请确认相机在运行: '
+                    'ros2 launch camera_driver_transfer d435.launch.py')
+            elif self._no_data_ticks > 10:
+                self.get_logger().error(
+                    '持续无数据 — 检查话题: ros2 topic echo '
+                    '/camera/aligned_depth_to_color/image_raw')
+        else:
+            self._no_data_ticks = 0
 
     def cb_depth(self, msg):
         # 只缓存原始 msg, 不做转换 (转换挪到 process 里, 0.5s一次)
@@ -249,14 +267,20 @@ class TemporalFilterNode(Node):
 
     def _vis_loop(self):
         """独立显示线程: 只做 imshow + waitKey, 不阻塞 ROS 回调"""
-        cv2.namedWindow('depth_temporal_filter', cv2.WINDOW_NORMAL)
-        while True:
-            with self._vis_lock:
-                frame = self._vis_frame
-                self._vis_frame = None
-            if frame is not None:
-                cv2.imshow('depth_temporal_filter', frame)
-            cv2.waitKey(50)          # 20fps 显示节奏, 卡顿不会拖累回调
+        # 无图形环境时直接退出显示线程 (程序仍正常输出数值)
+        if not os.environ.get('DISPLAY'):
+            return
+        try:
+            cv2.namedWindow('depth_temporal_filter', cv2.WINDOW_NORMAL)
+            while True:
+                with self._vis_lock:
+                    frame = self._vis_frame
+                    self._vis_frame = None
+                if frame is not None:
+                    cv2.imshow('depth_temporal_filter', frame)
+                cv2.waitKey(50)          # 20fps 显示节奏, 卡顿不会拖累回调
+        except Exception as e:
+            print(f'[可视化线程退出] {e} — 无窗口但数值照常输出')
 
 
 def main():

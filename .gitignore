@@ -36,3 +36,7 @@ src/ml_basics/data/
 # Large binary files (exclude from git)
 src/code.zip
 src/ros2_vision/vision_basics/pictures/dance.mp4
+
+# local secrets and backups
+docs/api.txt
+src/spark_app/semi_auto_match_26.zip
