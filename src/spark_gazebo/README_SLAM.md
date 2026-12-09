@@ -72,8 +72,10 @@ Outputs:
 
 ## Notes
 
-- The simulated lidar is mounted at `z=0.70 m` above `base_link`
-  (above the stack mesh), so it has a clear 360° view.
+- The simulated lidar is mounted at `z=0.08 m` above `base_link`
+  (just above the wheel axle line, below the stack mesh), so it has a clear 360° view.
+  Earlier maps were recorded with the lidar at `z=0.70 m`; the current Nav2 map is
+  `maps/classroom_low_lidar.yaml`, rebuilt at the low mounting height.
 - Use the CPU `ray` sensor on this host; `gpu_ray` returns all-inf ranges.
 - For RTAB-Map, use `camera:=true`; without D435 there is no RGB-D input.
 - RTAB-Map is configured for a clean planar 2D grid:

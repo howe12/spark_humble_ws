@@ -46,3 +46,9 @@ src/spark_gazebo/maps/*.pbstream
 # local secrets and backups
 docs/api.txt
 src/spark_app/semi_auto_match_26.zip
+
+# Baseline recordings (large video, keep in repo but not in install tree)
+src/spark_gazebo/baseline/**/*.mp4
+# ...but baseline logs are small and ARE the evidence, keep them tracked
+!src/spark_gazebo/baseline/**/*.log
+!src/spark_gazebo/baseline/**/*.py

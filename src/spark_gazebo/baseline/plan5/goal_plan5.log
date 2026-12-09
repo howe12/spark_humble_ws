@@ -1,0 +1,32 @@
+[INFO] [1796790350.547074646] [basic_navigator]: Publishing Initial Pose
+[INFO] [1796790353.095278800] [basic_navigator]: Setting initial pose
+[INFO] [1796790353.095686126] [basic_navigator]: Publishing Initial Pose
+[INFO] [1796790353.096117712] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1796790353.096789770] [basic_navigator]: Setting initial pose
+[INFO] [1796790353.097287497] [basic_navigator]: Publishing Initial Pose
+[INFO] [1796790353.097811882] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1796790353.098118752] [basic_navigator]: Setting initial pose
+[INFO] [1796790353.098385230] [basic_navigator]: Publishing Initial Pose
+[INFO] [1796790353.098751850] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1796790353.099507039] [basic_navigator]: Setting initial pose
+[INFO] [1796790353.099767800] [basic_navigator]: Publishing Initial Pose
+[INFO] [1796790353.100140656] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1796790353.122828649] [basic_navigator]: Setting initial pose
+[INFO] [1796790353.123437754] [basic_navigator]: Publishing Initial Pose
+[INFO] [1796790353.123793004] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1796790355.157374188] [basic_navigator]: Nav2 is ready for use!
+[goal 0] (2.90, 3.00) yaw=1.57
+[INFO] [1796790365.167726147] [basic_navigator]: Navigating to goal: 2.9 3.0...
+[goal 0] result=TaskResult.SUCCEEDED
+[goal 1] (0.00, 3.00) yaw=3.14
+[INFO] [1796790407.897152500] [basic_navigator]: Navigating to goal: 0.0 3.0...
+[goal 1] result=TaskResult.SUCCEEDED
+[goal 2] (2.90, -4.20) yaw=-1.57
+[INFO] [1796790422.347636374] [basic_navigator]: Navigating to goal: 2.9 -4.2...
+[goal 2] result=TaskResult.SUCCEEDED
+[goal 3] (0.00, -4.20) yaw=3.14
+[INFO] [1796790466.577188604] [basic_navigator]: Navigating to goal: 0.0 -4.2...
+[goal 3] result=TaskResult.SUCCEEDED
+[INFO] [1796790480.421565526] [basic_navigator]: Shutting down lifecycle nodes based on lifecycle_manager.
+[INFO] [1796790480.423542751] [basic_navigator]: Shutting down /lifecycle_manager_localization/manage_nodes
+[INFO] [1796790480.699855832] [basic_navigator]: Shutting down /lifecycle_manager_navigation/manage_nodes

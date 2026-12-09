@@ -1,0 +1,19 @@
+[INFO] [1796790090.770194728] [basic_navigator]: Publishing Initial Pose
+[INFO] [1796790094.490427517] [basic_navigator]: Setting initial pose
+[INFO] [1796790094.490925882] [basic_navigator]: Publishing Initial Pose
+[INFO] [1796790094.491505677] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1796790094.492018669] [basic_navigator]: Setting initial pose
+[INFO] [1796790094.492978653] [basic_navigator]: Publishing Initial Pose
+[INFO] [1796790094.493560780] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1796790094.494023945] [basic_navigator]: Setting initial pose
+[INFO] [1796790094.494636850] [basic_navigator]: Publishing Initial Pose
+[INFO] [1796790094.495765682] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1796790094.498986181] [basic_navigator]: Setting initial pose
+[INFO] [1796790094.499351792] [basic_navigator]: Publishing Initial Pose
+[INFO] [1796790094.499708218] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1796790094.530551630] [basic_navigator]: Setting initial pose
+[INFO] [1796790094.531022316] [basic_navigator]: Publishing Initial Pose
+[INFO] [1796790094.531430903] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1796790096.567233973] [basic_navigator]: Nav2 is ready for use!
+[goal 0] (2.90, 3.00) yaw=1.57
+[INFO] [1796790106.578589208] [basic_navigator]: Navigating to goal: 2.9 3.0...

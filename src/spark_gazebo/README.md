@@ -5,7 +5,7 @@ NXROBO Spark 的 Gazebo Classic 11 仿真包（ROS 2 Humble）。
 ## 内容
 
 - `urdf/spark_gazebo.urdf.xacro`：仿真用 URDF，复用 `spark_description` 的车体、雷达和 D435 模型；
-- `urdf/spark_base_sim.urdf`：把左右轮改成 `continuous` 关节，并加了前后两个低摩擦支撑球；
+- `urdf/spark_base_sim.urdf`：把左右轮改成 `continuous` 关节，并加了四个低摩擦支撑 caster；
 - `urdf` 中挂载 Gazebo 插件：差速驱动、轮子 joint_states、IMU、YDLIDAR G6、D435 彩色/深度；
 - `worlds/spark_empty.world`：空场景，用于首次验证；
 - `launch/spark_gazebo.launch.py`：启动 gzserver、robot_state_publisher、spawn_entity，可选 gzclient/RViz。

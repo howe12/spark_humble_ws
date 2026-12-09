@@ -1,0 +1,740 @@
+[INFO] [launch]: All log files can be found below /home/spark/.ros/log/2026-12-09-12-24-55-951743-spark-201264
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [201438]
+[INFO] [amcl-2]: process started with pid [201440]
+[INFO] [lifecycle_manager-3]: process started with pid [201442]
+[INFO] [controller_server-4]: process started with pid [201445]
+[INFO] [smoother_server-5]: process started with pid [201448]
+[INFO] [planner_server-6]: process started with pid [201450]
+[INFO] [behavior_server-7]: process started with pid [201452]
+[INFO] [bt_navigator-8]: process started with pid [201456]
+[INFO] [waypoint_follower-9]: process started with pid [201462]
+[INFO] [velocity_smoother-10]: process started with pid [201469]
+[INFO] [lifecycle_manager-11]: process started with pid [201485]
+[lifecycle_manager-3] [INFO] [1796790296.762886025] [lifecycle_manager_localization]: Creating
+[amcl-2] [INFO] [1796790296.814709931] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1796790296.815840806] [amcl]: Creating
+[lifecycle_manager-11] [INFO] [1796790296.818507331] [lifecycle_manager_navigation]: Creating
+[velocity_smoother-10] [INFO] [1796790296.832725196] [velocity_smoother]: 
+[velocity_smoother-10] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-10] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-3] [INFO] [1796790296.842286595] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[smoother_server-5] [INFO] [1796790296.858639493] [smoother_server]: 
+[smoother_server-5] 	smoother_server lifecycle node launched. 
+[smoother_server-5] 	Waiting on external lifecycle transitions to activate
+[smoother_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-11] [INFO] [1796790296.878965154] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[smoother_server-5] [INFO] [1796790296.912829660] [smoother_server]: Creating smoother server
+[behavior_server-7] [INFO] [1796790296.925260160] [behavior_server]: 
+[behavior_server-7] 	behavior_server lifecycle node launched. 
+[behavior_server-7] 	Waiting on external lifecycle transitions to activate
+[behavior_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1796790296.958849678] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1796790296.959197954] [map_server]: Creating
+[controller_server-4] [INFO] [1796790296.976060448] [controller_server]: 
+[controller_server-4] 	controller_server lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-9] [INFO] [1796790296.981263129] [waypoint_follower]: 
+[waypoint_follower-9] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-9] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-9] [INFO] [1796790296.982441866] [waypoint_follower]: Creating
+[planner_server-6] [INFO] [1796790297.017389543] [planner_server]: 
+[planner_server-6] 	planner_server lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1796790297.020012040] [bt_navigator]: 
+[bt_navigator-8] 	bt_navigator lifecycle node launched. 
+[bt_navigator-8] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1796790297.022832447] [bt_navigator]: Creating
+[planner_server-6] [INFO] [1796790297.045626676] [planner_server]: Creating
+[controller_server-4] [INFO] [1796790297.070058795] [controller_server]: Creating controller server
+[planner_server-6] [INFO] [1796790297.258436993] [global_costmap.global_costmap]: 
+[planner_server-6] 	global_costmap lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1796790297.260019098] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-4] [INFO] [1796790297.368852249] [local_costmap.local_costmap]: 
+[controller_server-4] 	local_costmap lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1796790297.370116468] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-11] [INFO] [1796790297.481594807] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-11] [INFO] [1796790297.481663348] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-4] [INFO] [1796790297.482059474] [controller_server]: Configuring controller interface
+[controller_server-4] [INFO] [1796790297.482401661] [controller_server]: getting goal checker plugins..
+[controller_server-4] [INFO] [1796790297.482883604] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-4] [INFO] [1796790297.482939471] [local_costmap.local_costmap]: Configuring
+[controller_server-4] [INFO] [1796790297.491613010] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-4] [INFO] [1796790297.498745124] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-4] [INFO] [1796790297.525883282] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-4] [INFO] [1796790297.525931202] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-4] [INFO] [1796790297.527401608] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-4] [INFO] [1796790297.540852852] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-4] [INFO] [1796790297.542238079] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-4] [INFO] [1796790297.543020379] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-4] [INFO] [1796790297.546047847] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-4] [INFO] [1796790297.548414520] [controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-4] [INFO] [1796790297.576393773] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-4] [INFO] [1796790297.576751857] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1796790297.576972539] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-4] [INFO] [1796790297.577241293] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1796790297.577315824] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-4] [INFO] [1796790297.577425986] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1796790297.577493129] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-4] [INFO] [1796790297.578276976] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1796790297.578628444] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-4] [INFO] [1796790297.579226515] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1796790297.579887154] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-4] [INFO] [1796790297.580431475] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1796790297.580576707] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-4] [INFO] [1796790297.581061789] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1796790297.581086118] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-11] [INFO] [1796790297.591876257] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-5] [INFO] [1796790297.592178440] [smoother_server]: Configuring smoother server
+[smoother_server-5] [INFO] [1796790297.610433849] [smoother_server]: Created smoother : partial_smoother of type spark_nav_planner/PartialSmoother
+[smoother_server-5] [INFO] [1796790297.616425835] [smoother_server]: PartialSmoother 'partial_smoother': start_margin=0.80 end_margin=0.50 window=3 max_shift=0.020
+[smoother_server-5] [INFO] [1796790297.616523336] [smoother_server]: Smoother Server has partial_smoother  smoothers available.
+[lifecycle_manager-11] [INFO] [1796790297.628285409] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-6] [INFO] [1796790297.628527889] [planner_server]: Configuring
+[planner_server-6] [INFO] [1796790297.628560111] [global_costmap.global_costmap]: Configuring
+[planner_server-6] [INFO] [1796790297.636338844] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-6] [INFO] [1796790297.639418534] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-6] [INFO] [1796790297.641573027] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-6] [INFO] [1796790297.641630684] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-6] [INFO] [1796790297.643217189] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-6] [INFO] [1796790297.648230111] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-6] [INFO] [1796790297.648279490] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-6] [INFO] [1796790297.655949653] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[lifecycle_manager-3] [INFO] [1796790297.671360256] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1796790297.671451252] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1796790297.672606892] [map_server]: Configuring
+[map_server-1] [INFO] [1796790297.672686792] [map_io]: Loading yaml file: /home/spark/Music/spark_humble/install/spark_gazebo/share/spark_gazebo/maps/classroom_low_lidar.yaml
+[map_server-1] [INFO] [1796790297.673093718] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1796790297.673112699] [map_io]: origin[0]: -3.56
+[map_server-1] [INFO] [1796790297.673117489] [map_io]: origin[1]: -5.05
+[map_server-1] [INFO] [1796790297.673123583] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1796790297.673128654] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1796790297.673133343] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1796790297.673140031] [map_io]: mode: trinary
+[map_server-1] [INFO] [1796790297.673145814] [map_io]: negate: 0
+[map_server-1] [INFO] [1796790297.673363864] [map_io]: Loading image_file: /home/spark/Music/spark_humble/install/spark_gazebo/share/spark_gazebo/maps/classroom_low_lidar.pgm
+[map_server-1] [INFO] [1796790297.677487462] [map_io]: Read map /home/spark/Music/spark_humble/install/spark_gazebo/share/spark_gazebo/maps/classroom_low_lidar.pgm: 142 X 202 map @ 0.05 m/cell
+[planner_server-6] [INFO] [1796790297.685818340] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-6] [INFO] [1796790297.685861317] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1796790297.687728763] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-3] [INFO] [1796790297.688314036] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1796790297.688635736] [amcl]: Configuring
+[amcl-2] [INFO] [1796790297.688716057] [amcl]: initTransforms
+[amcl-2] [INFO] [1796790297.716962072] [amcl]: initPubSub
+[lifecycle_manager-11] [INFO] [1796790297.726727269] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-7] [INFO] [1796790297.727373112] [behavior_server]: Configuring
+[amcl-2] [INFO] [1796790297.734871473] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1796790297.743094362] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1796790297.743231382] [map_server]: Activating
+[map_server-1] [INFO] [1796790297.743362397] [map_server]: Creating bond (map_server) to lifecycle manager.
+[planner_server-6] [INFO] [1796790297.743550805] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 142 X 202 at 0.050000 m/pix
+[amcl-2] [INFO] [1796790297.743572720] [amcl]: Received a 142 X 202 map @ 0.050 m/pix
+[behavior_server-7] [INFO] [1796790297.748297794] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-7] [INFO] [1796790297.749291599] [behavior_server]: Configuring spin
+[behavior_server-7] [INFO] [1796790297.778101002] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-7] [INFO] [1796790297.778887198] [behavior_server]: Configuring backup
+[behavior_server-7] [INFO] [1796790297.785630163] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-7] [INFO] [1796790297.786663940] [behavior_server]: Configuring drive_on_heading
+[behavior_server-7] [INFO] [1796790297.795817165] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-7] [INFO] [1796790297.797399013] [behavior_server]: Configuring assisted_teleop
+[behavior_server-7] [INFO] [1796790297.818755195] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-7] [INFO] [1796790297.821608215] [behavior_server]: Configuring wait
+[lifecycle_manager-11] [INFO] [1796790297.832859463] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1796790297.833117434] [bt_navigator]: Configuring
+[lifecycle_manager-3] [INFO] [1796790297.851653873] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1796790297.851953401] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1796790297.852299084] [amcl]: Activating
+[amcl-2] [INFO] [1796790297.852342442] [amcl]: Creating bond (amcl) to lifecycle manager.
+[amcl-2] [INFO] [1796790297.943602797] [amcl]: createLaserObject
+[lifecycle_manager-11] [INFO] [1796790297.955176203] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1796790297.955441270] [waypoint_follower]: Configuring
+[lifecycle_manager-3] [INFO] [1796790297.965329321] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1796790297.965619957] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1796790297.965680020] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[waypoint_follower-9] [INFO] [1796790297.988203992] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-11] [INFO] [1796790297.989598213] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1796790297.989802333] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-11] [INFO] [1796790297.994510601] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-4] [INFO] [1796790297.994670831] [controller_server]: Activating
+[controller_server-4] [INFO] [1796790297.994699807] [local_costmap.local_costmap]: Activating
+[controller_server-4] [INFO] [1796790297.994708992] [local_costmap.local_costmap]: Checking transform
+[controller_server-4] [INFO] [1796790297.994795481] [local_costmap.local_costmap]: start
+[controller_server-4] [INFO] [1796790298.196052115] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790298.302739214] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-11] [INFO] [1796790298.302803017] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-5] [INFO] [1796790298.303219586] [smoother_server]: Activating
+[smoother_server-5] [INFO] [1796790298.303255630] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790298.409451897] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-11] [INFO] [1796790298.409592366] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-6] [INFO] [1796790298.411025194] [planner_server]: Activating
+[planner_server-6] [INFO] [1796790298.411281402] [global_costmap.global_costmap]: Activating
+[planner_server-6] [INFO] [1796790298.411333259] [global_costmap.global_costmap]: Checking transform
+[planner_server-6] [INFO] [1796790298.411466385] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790298.911472850] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790299.411428499] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790299.713656748] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790299.911430595] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790300.411451177] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [INFO] [1796790300.518493104] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 31.420 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790300.911450088] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790301.411428587] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790301.826404593] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790301.911450423] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790302.411446582] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790302.911452934] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790303.411433084] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790303.911452714] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790303.938355515] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790304.411520261] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790304.911472039] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790305.411537099] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790305.911494492] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790306.055221643] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790306.411436956] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790306.911430691] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790307.411432493] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790307.911480101] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790308.171236083] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790308.411426066] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790308.911456585] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790309.411449748] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790309.911430237] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790310.283227688] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790310.411462891] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790310.911427538] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790311.411400720] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790311.911492540] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790312.397316247] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790312.411469644] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790312.911573823] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790313.411430806] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790313.911429899] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790314.411450015] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790314.510799232] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790314.911436220] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790315.411515736] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790315.911434989] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790316.411481983] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790316.659042731] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790316.911452753] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790317.411448839] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790317.911484402] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790318.411431982] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790318.783842906] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790318.911449670] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790319.411441329] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790319.911460095] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790320.411469688] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790320.911426782] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790320.916677829] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790321.411450247] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790321.911434381] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790322.411429158] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790322.911431849] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790323.056134824] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790323.411454575] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790323.911406111] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790324.411429362] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790324.911428902] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790325.169205017] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790325.411588109] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790325.911456477] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790326.411458105] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790326.911455176] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790327.280129026] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790327.411458865] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790327.911430327] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790328.411428159] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790328.911430605] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790329.391312461] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790329.411442168] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790329.911487971] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790330.411443957] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790330.911482512] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790331.411486684] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790331.506939047] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790331.911451142] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790332.411429658] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790332.911452177] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790333.411452326] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790333.619155326] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790333.911406096] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790334.411430285] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790334.911451070] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790335.411547641] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790335.733262436] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790335.911414103] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790336.411462519] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790336.911480294] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790337.411473959] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790337.848137641] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790337.911454057] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790338.411513255] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790338.911454115] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790339.411449993] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790339.911461701] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790339.962119106] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790340.411453629] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790340.911464537] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790341.411399968] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790341.911432242] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790342.075123451] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790342.411431145] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790342.911430979] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790343.411497259] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790343.911455943] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790344.193124558] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790344.411461039] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790344.911458571] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790345.411424866] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[bt_navigator-8] [INFO] [1796790345.849699205] [bt_navigator]: Activating
+[planner_server-6] [INFO] [1796790345.911454121] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[bt_navigator-8] [INFO] [1796790345.970750058] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[amcl-2] [WARN] [1796790346.332150855] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790346.411435037] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790346.911460550] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790347.411460808] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790347.911471643] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790348.411463969] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790348.461147725] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790348.911435888] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790349.411400888] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790349.911433434] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790350.411472615] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790350.578180903] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790350.911447999] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790351.412093230] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790351.911427747] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796790352.411454868] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796790352.720112066] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796790352.911454014] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [INFO] [1796790353.096231002] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796790353.096427000] [amcl]: Setting pose (84.400000): -0.000 -4.200 1.571
+[amcl-2] [INFO] [1796790353.097491639] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796790353.097525212] [amcl]: Setting pose (84.400000): -0.000 -4.200 1.571
+[amcl-2] [INFO] [1796790353.098507083] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796790353.098517911] [amcl]: Setting pose (84.400000): -0.000 -4.200 1.571
+[amcl-2] [INFO] [1796790353.099877446] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796790353.099887145] [amcl]: Setting pose (84.400000): -0.000 -4.200 1.571
+[amcl-2] [INFO] [1796790353.123696470] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796790353.123734757] [amcl]: Setting pose (84.500000): -0.000 -4.200 1.571
+[planner_server-6] [INFO] [1796790353.411469399] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 84.781000 but the earliest data is at time 85.517000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-6] [INFO] [1796790353.911442566] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 85.281000 but the earliest data is at time 85.517000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-6] [INFO] [1796790354.411503821] [global_costmap.global_costmap]: start
+[planner_server-6] [INFO] [1796790355.413072832] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1796790355.415839850] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790355.524620810] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-11] [INFO] [1796790355.524686538] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-7] [INFO] [1796790355.525237095] [behavior_server]: Activating
+[behavior_server-7] [INFO] [1796790355.525274618] [behavior_server]: Activating spin
+[behavior_server-7] [INFO] [1796790355.525286243] [behavior_server]: Activating backup
+[behavior_server-7] [INFO] [1796790355.525294952] [behavior_server]: Activating drive_on_heading
+[behavior_server-7] [INFO] [1796790355.525302226] [behavior_server]: Activating assisted_teleop
+[behavior_server-7] [INFO] [1796790355.525309526] [behavior_server]: Activating wait
+[behavior_server-7] [INFO] [1796790355.525321954] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790355.633708872] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-11] [INFO] [1796790355.633752689] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-8] [WARN] [1796790355.634103594] [rcl_lifecycle]: No transition matching 3 found for current state active
+[bt_navigator-8] [WARN] [1796790355.634123254] [rcl_lifecycle]: No transition matching 3 found for current state active
+[bt_navigator-8] [ERROR] [1796790355.634130184] [bt_navigator]: Unable to start transition 3 from current state active: Transition is not registered., at ./src/rcl_lifecycle.c:355
+[lifecycle_manager-11] [INFO] [1796790355.677494263] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-11] [INFO] [1796790355.677563228] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1796790355.678142614] [waypoint_follower]: Activating
+[waypoint_follower-9] [INFO] [1796790355.678190206] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790355.787019525] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-11] [INFO] [1796790355.787060483] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1796790355.787473362] [velocity_smoother]: Activating
+[velocity_smoother-10] [INFO] [1796790355.787529869] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790355.894499579] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-11] [INFO] [1796790355.894547903] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-11] [INFO] [1796790355.894558522] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-8] [INFO] [1796790365.168572480] [bt_navigator]: Begin navigating from current location (0.00, -4.20) to (2.90, 3.00)
+[smoother_server-5] [INFO] [1796790365.190810549] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790365.209440800] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1796790365.209510053] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[smoother_server-5] [INFO] [1796790366.239167042] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790366.259770796] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790367.279033557] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790367.309783184] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790368.329089157] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790368.359869366] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790369.379603410] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790369.409755164] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790370.429219702] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790370.459753808] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790371.479042502] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790371.509783176] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790372.529121745] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790372.560272495] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790373.578983728] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790373.609829819] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790374.629234231] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790374.659780548] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790375.680363635] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790375.709789417] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790376.719130189] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790376.759764522] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790377.769164786] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790377.809781510] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790378.819331732] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790378.859796159] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1796790378.948435937] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 109.801 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796790378.948501055] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 109.885 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796790379.048394444] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 109.969 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796790379.149298138] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 110.053 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790379.451390831] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 110.389 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790379.551357518] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 110.473 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790379.651939825] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 110.557 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790379.755604503] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 110.641 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790379.855322620] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 110.725 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790379.870000029] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790379.909791790] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790380.919061737] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790380.959788335] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790381.969154537] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790382.009777684] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790383.019042001] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790383.059785206] [controller_server]: Passing new path to controller.
+[planner_server-6] [INFO] [1796790383.286360408] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 114.169 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790383.387234616] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 114.253 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790383.487120953] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 114.337 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790384.069100645] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790384.109771159] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1796790385.100158826] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[smoother_server-5] [INFO] [1796790385.119626548] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790385.159792613] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790386.169988589] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790386.209753220] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790387.209109068] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790387.259789586] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790388.259257289] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790388.309795588] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790389.309734576] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790389.359793440] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790390.359885823] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790390.409791939] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790391.399047855] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790391.459790179] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790392.449103815] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790392.509742113] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790393.499850895] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790393.559783023] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790394.549839964] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790394.609840037] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790395.599163791] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790395.659827484] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790396.649003867] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790396.709784015] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790397.699095711] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790397.759784021] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790398.749609164] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790398.809779918] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790399.800238571] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790399.859767096] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790400.849370579] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790400.909782584] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790401.899032658] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790401.959787897] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790402.948962901] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790403.009798610] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790403.999273864] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790404.059775602] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790405.049191657] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790405.109762847] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790406.099958601] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790406.159810288] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790407.150102088] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790407.209768527] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1796790407.814410754] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1796790407.848903634] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1796790407.897712280] [bt_navigator]: Begin navigating from current location (2.85, 2.80) to (0.00, 3.00)
+[smoother_server-5] [INFO] [1796790407.919212232] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790407.938444289] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-6] [INFO] [1796790408.798372271] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 139.454 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790408.898298477] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 139.538 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790408.968340409] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790408.988696370] [controller_server]: Passing new path to controller.
+[planner_server-6] [INFO] [1796790408.998300633] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 139.622 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790409.099270259] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 139.706 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790409.099339976] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 139.790 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790410.019552117] [smoother_server]: Received a path to smooth.
+[smoother_server-5] [ERROR] [1796790410.019923896] [smoother_server]: Smoothed path leads to a collision at x: 2.740000, y: 2.850000, theta: 0.000000
+[smoother_server-5] [WARN] [1796790410.019964918] [smoother_server]: [smooth_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1796790410.088665011] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1796790411.069658612] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-6] [WARN] [1796790411.069800224] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 3.00)
+[planner_server-6] [WARN] [1796790411.069823228] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [WARN] [1796790411.088286762] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-6] [WARN] [1796790411.088330928] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (0.00, 3.00)
+[planner_server-6] [WARN] [1796790411.088339610] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796790411.108095106] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796790411.419020791] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.5000 Hz
+[smoother_server-5] [INFO] [1796790411.438218679] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790411.488706052] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790412.488829139] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790412.538714981] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790413.538620020] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790413.588690027] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790414.578417798] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790414.638695174] [controller_server]: Passing new path to controller.
+[planner_server-6] [INFO] [1796790414.945393518] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 145.586 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790415.045259372] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 145.670 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790415.146037995] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 145.754 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790415.628113730] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790415.688697529] [controller_server]: Passing new path to controller.
+[planner_server-6] [INFO] [1796790416.455338766] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 147.014 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790416.455405222] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 147.098 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790416.678491700] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790416.738703310] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790417.728886593] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790417.788693381] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1796790418.571400553] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 149.198 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796790418.672183303] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 149.282 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796790418.772305736] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 149.366 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790418.778242453] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790418.838687906] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1796790418.873276950] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 149.450 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790419.818146025] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790419.838669691] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790420.868246957] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790420.888690041] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790421.918573751] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790421.938695281] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1796790422.292149442] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1796790422.328003310] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1796790422.348292977] [bt_navigator]: Begin navigating from current location (0.24, 3.01) to (2.90, -4.20)
+[smoother_server-5] [INFO] [1796790422.369804762] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790422.389019766] [controller_server]: Received a goal, begin computing control effort.
+[smoother_server-5] [INFO] [1796790423.408825468] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790423.439331898] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790424.458842767] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790424.489369569] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790425.509213337] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790425.539338637] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790426.559740760] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790426.589310964] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790427.608889188] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790427.639334986] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790428.649416941] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790428.689333410] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790429.699093612] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790429.739338460] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790430.748991182] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790430.789372759] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790431.799719993] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790431.839317915] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790432.848862229] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790432.889335861] [controller_server]: Passing new path to controller.
+[planner_server-6] [INFO] [1796790432.895045619] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 163.310 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790432.895130495] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 163.394 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790432.995545834] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 163.478 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790433.096158227] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 163.563 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790433.898819455] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790433.939337645] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790434.948765481] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790434.989317620] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790435.999265078] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790436.039462822] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790437.048943644] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790437.089345525] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790438.099605991] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790438.139308908] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790439.138840821] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790439.189334796] [controller_server]: Passing new path to controller.
+[planner_server-6] [INFO] [1796790439.752271438] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 170.114 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790439.752356057] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 170.198 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790439.853228936] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 170.282 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790440.188692991] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790440.239334985] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790441.238858417] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790441.289309982] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790442.290091198] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790442.339348003] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790443.338812761] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790443.389312422] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790444.388877490] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790444.439355473] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790445.438714796] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790445.489310970] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790446.488795793] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790446.539308816] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1796790446.810282039] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 177.170 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796790446.911078696] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 177.254 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796790447.013034850] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 177.338 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796790447.113503070] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 177.422 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796790447.216181750] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 177.506 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796790447.216238222] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 177.590 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790447.539545500] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790447.589324766] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790448.588940868] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790448.639340521] [controller_server]: Passing new path to controller.
+[planner_server-6] [INFO] [1796790449.439200377] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 179.774 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790449.539523208] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 179.858 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790449.638911394] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790449.689307590] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790450.688764395] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790450.739349896] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790451.738820817] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790451.789343039] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790452.788888735] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790452.839342312] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790453.839372385] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790453.889316652] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790454.889039218] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790454.939387649] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790455.938734505] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790455.989343949] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790456.988659967] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790457.039321604] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790458.038747304] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790458.089317791] [controller_server]: Passing new path to controller.
+[planner_server-6] [INFO] [1796790458.810188244] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 189.098 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790458.911303407] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 189.181 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796790459.014434746] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 189.267 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790459.089122770] [smoother_server]: Received a path to smooth.
+[planner_server-6] [INFO] [1796790459.115461294] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 189.350 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796790459.139353511] [controller_server]: Passing new path to controller.
+[planner_server-6] [INFO] [1796790459.216843836] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 189.434 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[smoother_server-5] [INFO] [1796790460.139072133] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790460.189349566] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790461.188829817] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790461.239317720] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790462.228701205] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790462.289342200] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790463.269488081] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790463.289297915] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790464.308639752] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790464.339336846] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790465.358708464] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790465.389315800] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790466.408682233] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790466.439318168] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1796790466.443294421] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1796790466.488874739] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1796790466.577762303] [bt_navigator]: Begin navigating from current location (2.70, -4.14) to (0.00, -4.20)
+[smoother_server-5] [INFO] [1796790466.598328648] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790466.618246771] [controller_server]: Received a goal, begin computing control effort.
+[smoother_server-5] [INFO] [1796790467.649219311] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790467.668523426] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790468.698207117] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790468.718526172] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790469.748339772] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790469.818623753] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790470.798227384] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790470.868585689] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790471.848175049] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790471.868522926] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790472.898529243] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790472.918521055] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790473.948497440] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790473.968519049] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790474.998282842] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790475.018534521] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790476.048243827] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790476.118579120] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790477.098190417] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790477.168603891] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790478.148223529] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790478.168520618] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790479.198361618] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790479.218523047] [controller_server]: Passing new path to controller.
+[smoother_server-5] [INFO] [1796790480.248712529] [smoother_server]: Received a path to smooth.
+[controller_server-4] [INFO] [1796790480.268521339] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1796790480.271719262] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1796790480.318054996] [bt_navigator]: Goal succeeded
+[lifecycle_manager-3] [INFO] [1796790480.426762343] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[lifecycle_manager-3] [INFO] [1796790480.426836498] [lifecycle_manager_localization]: [34m[1mShutting down managed nodes...[0m[0m
+[lifecycle_manager-3] [INFO] [1796790480.426846316] [lifecycle_manager_localization]: [34m[1mDeactivate, cleanup, and shutdown nodes[0m[0m
+[lifecycle_manager-3] [INFO] [1796790480.426858137] [lifecycle_manager_localization]: [34m[1mDeactivating amcl[0m[0m
+[amcl-2] [INFO] [1796790480.427511426] [amcl]: Deactivating
+[amcl-2] [INFO] [1796790480.427566283] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1796790480.541056412] [lifecycle_manager_localization]: [34m[1mDeactivating map_server[0m[0m
+[map_server-1] [INFO] [1796790480.541479407] [map_server]: Deactivating
+[map_server-1] [INFO] [1796790480.541513210] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1796790480.654792435] [lifecycle_manager_localization]: [34m[1mCleaning up amcl[0m[0m
+[amcl-2] [INFO] [1796790480.658532528] [amcl]: Cleaning up
+[lifecycle_manager-3] [INFO] [1796790480.686988788] [lifecycle_manager_localization]: [34m[1mCleaning up map_server[0m[0m
+[map_server-1] [INFO] [1796790480.687311565] [map_server]: Cleaning up
+[lifecycle_manager-3] [INFO] [1796790480.691642648] [lifecycle_manager_localization]: [34m[1mShutting down amcl[0m[0m
+[amcl-2] [INFO] [1796790480.691806198] [amcl]: Shutting down
+[lifecycle_manager-3] [INFO] [1796790480.692026029] [lifecycle_manager_localization]: [34m[1mShutting down map_server[0m[0m
+[map_server-1] [INFO] [1796790480.692185231] [map_server]: Shutting down
+[lifecycle_manager-3] [INFO] [1796790480.692354767] [lifecycle_manager_localization]: [34m[1mDestroying lifecycle service clients[0m[0m
+[lifecycle_manager-3] [INFO] [1796790480.699116696] [lifecycle_manager_localization]: [34m[1mManaged nodes have been shut down[0m[0m
+[lifecycle_manager-11] [INFO] [1796790480.702667614] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[lifecycle_manager-11] [INFO] [1796790480.702731635] [lifecycle_manager_navigation]: [34m[1mShutting down managed nodes...[0m[0m
+[lifecycle_manager-11] [INFO] [1796790480.702740305] [lifecycle_manager_navigation]: [34m[1mDeactivate, cleanup, and shutdown nodes[0m[0m
+[lifecycle_manager-11] [INFO] [1796790480.702747766] [lifecycle_manager_navigation]: [34m[1mDeactivating velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1796790480.703174734] [velocity_smoother]: Deactivating
+[velocity_smoother-10] [INFO] [1796790480.703230220] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790480.822211096] [lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1796790480.823350790] [waypoint_follower]: Deactivating
+[waypoint_follower-9] [INFO] [1796790480.823417129] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790480.937482419] [lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1796790480.937826877] [bt_navigator]: Deactivating
+[bt_navigator-8] [INFO] [1796790480.937867592] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790481.051347467] [lifecycle_manager_navigation]: [34m[1mDeactivating behavior_server[0m[0m
+[behavior_server-7] [INFO] [1796790481.051676720] [behavior_server]: Deactivating
+[behavior_server-7] [INFO] [1796790481.051733180] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790481.165188753] [lifecycle_manager_navigation]: [34m[1mDeactivating planner_server[0m[0m
+[planner_server-6] [INFO] [1796790481.166400675] [planner_server]: Deactivating
+[planner_server-6] [INFO] [1796790481.166662215] [global_costmap.global_costmap]: Deactivating
+[planner_server-6] [INFO] [1796790481.411985174] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1796790481.412078945] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790481.530262727] [lifecycle_manager_navigation]: [34m[1mDeactivating smoother_server[0m[0m
+[smoother_server-5] [INFO] [1796790481.531080757] [smoother_server]: Deactivating
+[smoother_server-5] [INFO] [1796790481.531159715] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790481.645132304] [lifecycle_manager_navigation]: [34m[1mDeactivating controller_server[0m[0m
+[controller_server-4] [INFO] [1796790481.645527412] [controller_server]: Deactivating
+[controller_server-4] [INFO] [1796790481.645576034] [local_costmap.local_costmap]: Deactivating
+[controller_server-4] [INFO] [1796790481.795053884] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796790481.909619296] [lifecycle_manager_navigation]: [34m[1mCleaning up velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1796790481.910085792] [velocity_smoother]: Cleaning up
+[lifecycle_manager-11] [INFO] [1796790481.914193007] [lifecycle_manager_navigation]: [34m[1mCleaning up waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1796790481.914368012] [waypoint_follower]: Cleaning up
+[lifecycle_manager-11] [INFO] [1796790481.947903899] [lifecycle_manager_navigation]: [34m[1mCleaning up bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1796790481.948172190] [bt_navigator]: Cleaning up
+[bt_navigator-8] [INFO] [1796790482.250800536] [bt_navigator]: Completed Cleaning up
+[lifecycle_manager-11] [INFO] [1796790482.252301364] [lifecycle_manager_navigation]: [34m[1mCleaning up behavior_server[0m[0m
+[behavior_server-7] [INFO] [1796790482.252797471] [behavior_server]: Cleaning up
+[lifecycle_manager-11] [INFO] [1796790482.336038131] [lifecycle_manager_navigation]: [34m[1mCleaning up planner_server[0m[0m
+[planner_server-6] [INFO] [1796790482.337558113] [planner_server]: Cleaning up
+[planner_server-6] [INFO] [1796790482.363719785] [global_costmap.global_costmap]: Cleaning up
+[planner_server-6] [INFO] [1796790482.373576810] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1796790482.373618570] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[lifecycle_manager-11] [INFO] [1796790482.403960480] [lifecycle_manager_navigation]: [34m[1mCleaning up smoother_server[0m[0m
+[smoother_server-5] [INFO] [1796790482.404325029] [smoother_server]: Cleaning up
+[lifecycle_manager-11] [INFO] [1796790482.427773962] [lifecycle_manager_navigation]: [34m[1mCleaning up controller_server[0m[0m
+[controller_server-4] [INFO] [1796790482.428016315] [controller_server]: Cleaning up
+[controller_server-4] [INFO] [1796790482.445131892] [local_costmap.local_costmap]: Cleaning up
+[lifecycle_manager-11] [INFO] [1796790482.503812709] [lifecycle_manager_navigation]: [34m[1mShutting down velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1796790482.504453325] [velocity_smoother]: Shutting down
+[lifecycle_manager-11] [INFO] [1796790482.505026456] [lifecycle_manager_navigation]: [34m[1mShutting down waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1796790482.505214361] [waypoint_follower]: Shutting down
+[lifecycle_manager-11] [INFO] [1796790482.505588440] [lifecycle_manager_navigation]: [34m[1mShutting down bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1796790482.505804356] [bt_navigator]: Shutting down
+[lifecycle_manager-11] [INFO] [1796790482.506342540] [lifecycle_manager_navigation]: [34m[1mShutting down behavior_server[0m[0m
+[behavior_server-7] [INFO] [1796790482.506530016] [behavior_server]: Shutting down
+[lifecycle_manager-11] [INFO] [1796790482.507155452] [lifecycle_manager_navigation]: [34m[1mShutting down planner_server[0m[0m
+[planner_server-6] [INFO] [1796790482.507346470] [planner_server]: Shutting down
+[lifecycle_manager-11] [INFO] [1796790482.507752928] [lifecycle_manager_navigation]: [34m[1mShutting down smoother_server[0m[0m
+[smoother_server-5] [INFO] [1796790482.507989528] [smoother_server]: Shutting down
+[lifecycle_manager-11] [INFO] [1796790482.508374396] [lifecycle_manager_navigation]: [34m[1mShutting down controller_server[0m[0m
+[controller_server-4] [INFO] [1796790482.508890046] [controller_server]: Shutting down
+[lifecycle_manager-11] [INFO] [1796790482.509378145] [lifecycle_manager_navigation]: [34m[1mDestroying lifecycle service clients[0m[0m
+[lifecycle_manager-11] [INFO] [1796790482.541265777] [lifecycle_manager_navigation]: [34m[1mManaged nodes have been shut down[0m[0m
