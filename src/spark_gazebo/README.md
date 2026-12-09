@@ -98,3 +98,76 @@ ros2 topic echo /odom --once
 - 当前机械臂未加入仿真，`swiftpro` 的 `ros2_control` 仿真后续再加；
 - 轮距来自 `SPARKBASE_AXLE_LENGTH=0.266`，轮径按车轮 DAE 网格量得约 0.068 m；
 - 如果模型在场景里抖动或下陷，优先检查 world 的物理步长和轮子/ caster 的 `kp/kd`。
+
+## 启动性能说明
+
+Gazebo 首次启动慢，之前主要卡在机器人纹理加载：
+
+- `spark_description` 的 4 张纹理原来是 `4000 × 4000`：
+  - `0_stack_map1.png`
+  - `stack_map1.png`
+  - `camera.png`
+  - `base.png`
+- Ogre 日志显示单张 stack 纹理加载曾从 `16:08:09` 卡到 `16:10:35`；
+- 已全部降为 `1024 × 1024`，原图备份在：
+
+```text
+/home/spark/spark_texture_backups_20261209/
+```
+
+清理旧 Gazebo 后，实测：
+
+```text
+/scan 可用：约 6.1 s
+gzclient 进程：约 1.9 s
+整屏可用：约 7 s
+```
+
+如果再次变慢，先看：
+
+```bash
+tail -30 ~/.gazebo/ogre.log
+pgrep -af 'gzserver|gzclient|rviz2'
+```
+
+## 崩溃排查：gzserver 退出码对照
+
+`gzserver` 异常退出时，先看退出码，它们含义完全不同：
+
+| 退出码 | 含义 | 处理 |
+|---|---|---|
+| `-11` | **ODE 物理引擎 segfault**（真崩溃） | 已用 box collision 修复，见下 |
+| `255` | **Gazebo master 端口 11345 被占** | 上一个 launch 的 gzserver 还活着；先跑 `./kill_sim.sh` 再重启 |
+| `-9` | 进程被 SIGKILL（通常是被后续启动挤掉） | 同 255，先清理残留 |
+
+快速确认端口占用：
+
+```bash
+ss -lnt | grep 11345
+```
+
+**不要同时跑多个 `ros2 launch spark_gazebo`**，后起的 gzserver 会直接 255。
+
+### mesh collision → box（修复 -11 segfault）
+
+Gazebo Classic 11 的 ODE 物理引擎在处理 mesh 碰撞体时会偶发 segfault：
+
+```text
+# /var/log/kern.log
+gzserver[...]: segfault at ... in libgazebo_ode.so.11.10.2
+```
+
+处理方式：仿真侧所有 mesh collision 换成 box/cylinder/sphere。
+
+- `urdf/stack_sim.urdf`（新增，仿真专用）：`spark_stack` 的 collision 用 box
+- `urdf/lidar_sim.urdf`：`lidar_link` 的 collision 用 box
+- box 尺寸取自对应 DAE 的 AABB，`spark_description` 里的真机 `spark_stack.urdf` **保持原样**
+
+改完重新编译并确认生效：
+
+```bash
+colcon build --packages-select spark_gazebo
+source install/setup.bash
+xacro install/spark_gazebo/share/spark_gazebo/urdf/spark_gazebo.urdf.xacro \
+  camera:=false | grep -c '<mesh'   # 期望 0
+```

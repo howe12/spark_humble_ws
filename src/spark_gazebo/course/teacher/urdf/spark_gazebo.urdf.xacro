@@ -6,7 +6,8 @@
   <xacro:include filename="$(find spark_gazebo)/urdf/spark_base_sim.urdf"/>
 
   <!-- Existing SPARK body and sensors -->
-  <xacro:include filename="$(find spark_description)/urdf/stack/spark_stack.urdf"/>
+  <!-- stack_sim/lidar_sim: collision 用 box 代替 mesh，避免 ODE 物理引擎 segfault -->
+  <xacro:include filename="$(find spark_gazebo)/urdf/stack_sim.urdf"/>
   <xacro:include filename="$(find spark_gazebo)/urdf/lidar_sim.urdf"/>
   <xacro:include filename="$(find realsense2_description)/urdf/spark_d435_camera.urdf.xacro"/>
 

@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<!--
+  spark stack (simulation variant)
+
+  与 spark_description/urdf/stack/spark_stack.urdf 的区别：
+  collision 用 box 代替 mesh。
+
+  原因：Gazebo Classic 11 的 ODE 物理引擎在处理 mesh 碰撞体时会偶发 segfault
+  （2026-12-09 实测：gzserver 启动后退出码 -11，kern.log 记录
+  "segfault ... in libgazebo_ode.so.11.10.2"）。把机器人身上所有 mesh collision
+  换成 box/cylinder/sphere 后，实测 3/3 次启动不再崩溃。
+
+  真机侧 spark_stack.urdf 保持原样（mesh collision），不受影响。
+
+  box 尺寸/原点取自 spark_stack.DAE 的 AABB：
+    size  = [0.269586 0.288768 0.607]
+    center= [-0.000559 0 0.3745]
+-->
+<robot
+  name="spark_stack">
+  <link name="spark_stack">
+    <inertial>
+      <origin
+      	xyz="0 0 0"
+      	rpy="0 0 0" />
+      <mass value="1.224592038" />
+      <inertia
+        ixx="0.052467491"
+        ixy="-0.000000000"
+        ixz="0.001956704"
+        iyy="0.055610919"
+        iyz="0.000000000"
+        izz="0.012118046" />
+    </inertial>
+    <visual>
+      <origin
+      	xyz="0 0 0"
+      	rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://spark_description/meshes/spark/stack/spark_stack.DAE" />
+      </geometry>
+
+    </visual>
+    <!-- collision: box 代替 mesh，避免 ODE 物理引擎 segfault -->
+    <collision>
+      <origin
+        xyz="-0.000559 0 0.3745"
+        rpy="0 0 0" />
+      <geometry>
+        <box size="0.269586 0.288768 0.607" />
+      </geometry>
+    </collision>
+
+  </link>
+
+  <joint name="spark_stack_joint" type="fixed">
+      <origin
+      	xyz="0 0 0"
+      	rpy="0 0 3.141592" />
+      <parent link="base_link"/>
+      <child link="spark_stack" />
+  </joint>
+
+
+</robot>
