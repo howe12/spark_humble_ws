@@ -1,0 +1,12 @@
+<library path="spark_nav_planner">
+  <class name="spark_nav_planner/ClearancePlanner"
+         type="spark_nav_planner::ClearancePlanner"
+         base_class_type="nav2_core::GlobalPlanner">
+    <description>Global planner that favors high-clearance (center-of-corridor) paths.</description>
+  </class>
+  <class name="spark_nav_planner/PartialSmoother"
+         type="spark_nav_planner::PartialSmoother"
+         base_class_type="nav2_core::Smoother">
+    <description>Smoothes only the middle of a path, leaving start/end margins untouched.</description>
+  </class>
+</library>

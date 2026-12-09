@@ -4,7 +4,7 @@
   <name>d435_acceptance_test</name>
   <version>1.0.0</version>
   <description>D435 三维视觉深度摄像头验收测试（最小/最大深度距离、分辨率、帧率、FOV、RGB 2MP）</description>
-  <maintainer email="spark@localhost">spark</maintainer>
+  <maintainer email="howe12@126.com">spark</maintainer>
   <license>Apache-2.0</license>
 
   <depend>rclpy</depend>

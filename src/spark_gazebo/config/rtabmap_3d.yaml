@@ -1,0 +1,62 @@
+rtabmap:
+  ros__parameters:
+    use_sim_time: true
+
+    # frames
+    frame_id: base_footprint
+    odom_frame_id: odom
+    map_frame_id: map
+
+    # inputs
+    subscribe_depth: true
+    subscribe_scan: true
+    subscribe_rgbd: false
+    approx_sync: true
+    queue_size: 30
+
+    # database
+    database_path: /home/spark/.ros/rtabmap_classroom.db
+
+    # memory / loop closure
+    Mem/IncrementalMemory: "true"
+    Mem/InitWMWithAllNodes: "false"
+    Mem/NotLinkedNodesKept: "false"
+    Mem/STMSize: "30"
+    Rtabmap/DetectionRate: "2.0"
+    RGBD/NeighborLinkRefining: "true"
+    RGBD/AngularUpdate: "0.1"
+    RGBD/LinearUpdate: "0.1"
+    RGBD/OptimizeMaxError: "4"
+
+    # registration: use wheel odom as prior, refine with visual features
+    Reg/Strategy: "1"
+    Reg/Force3DoF: "true"
+    Vis/FeatureType: "6"
+    Vis/MaxFeatures: "500"
+    Kp/DetectorStrategy: "6"
+    Odom/Strategy: "0"
+    Odom/ResetCountdown: "0"
+
+    # 3D occupancy grid from depth
+    Grid/FromDepth: "false"
+    Grid/3D: "true"
+    Grid/CellSize: "0.05"
+    Grid/RangeMin: "0.30"
+    Grid/RangeMax: "8.0"
+    Grid/MaxObstacleHeight: "1.6"
+    Grid/MaxGroundHeight: "0.10"
+    Grid/NormalsSegmentation: "false"
+    Grid/ClusterRadius: "0.10"
+    Grid/MinClusterSize: "10"
+    Grid/FlatObstaclesDetected: "true"
+    Grid/RayTracing: "true"
+    RGBD/ProximityBySpace: "true"
+    RGBD/ProximityByTime: "false"
+    RGBD/ProximityPathMaxNeighbors: "10"
+    RGBD/OptimizeFromGraphEnd: "false"
+    RGBD/LocalRadius: "5"
+    Icp/CorrespondenceRatio: "0.2"
+    Icp/PM: "false"
+    Icp/PointToPlane: "false"
+    Icp/MaxCorrespondenceDistance: "0.15"
+    Icp/VoxelSize: "0.05"

@@ -1,0 +1,294 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <world name="spark_classroom">
+    <include><uri>model://sun</uri></include><scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.78 0.82 0.86 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+      <ode>
+        <solver><type>quick</type><iters>100</iters><sor>1.3</sor></solver>
+      </ode>
+    </physics>
+
+    <light type="point" name="ceiling_light_1">
+      <pose>-2 -2 2.65 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation><range>12</range><constant>0.6</constant><linear>0.01</linear><quadratic>0.001</quadratic></attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+    <light type="point" name="ceiling_light_2">
+      <pose>2 -2 2.65 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation><range>12</range><constant>0.6</constant><linear>0.01</linear><quadratic>0.001</quadratic></attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+    <light type="point" name="ceiling_light_3">
+      <pose>-2 2 2.65 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation><range>12</range><constant>0.6</constant><linear>0.01</linear><quadratic>0.001</quadratic></attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+    <light type="point" name="ceiling_light_4">
+      <pose>2 2 2.65 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation><range>12</range><constant>0.6</constant><linear>0.01</linear><quadratic>0.001</quadratic></attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <model name="room">
+      <static>true</static>
+      <link name="floor">
+        <pose>0 0 -0.05 0 0 0</pose>
+        <collision name="floor_collision"><geometry><box><size>7.0 10.0 0.1</size></box></geometry></collision>
+        <visual name="floor_visual"><geometry><box><size>7.0 10.0 0.1</size></box></geometry>
+          <material><ambient>0.58 0.58 0.58 1</ambient><diffuse>0.58 0.58 0.58 1</diffuse></material>
+        </visual>
+      </link>
+
+      <link name="wall_west">
+        <pose>-3.5 0 1.4 0 0 1.5708</pose>
+        <collision name="wall_west_collision"><geometry><box><size>10.0 0.12 2.8</size></box></geometry></collision>
+        <visual name="wall_west_visual"><geometry><box><size>10.0 0.12 2.8</size></box></geometry>
+          <material><ambient>0.8 0.8 0.78 1</ambient><diffuse>0.8 0.8 0.78 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="wall_east">
+        <pose>3.5 0 1.4 0 0 1.5708</pose>
+        <collision name="wall_east_collision"><geometry><box><size>10.0 0.12 2.8</size></box></geometry></collision>
+        <visual name="wall_east_visual"><geometry><box><size>10.0 0.12 2.8</size></box></geometry>
+          <material><ambient>0.8 0.8 0.78 1</ambient><diffuse>0.8 0.8 0.78 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="wall_south">
+        <pose>0 -5.0 1.4 0 0 0</pose>
+        <collision name="wall_south_collision"><geometry><box><size>7.0 0.12 2.8</size></box></geometry></collision>
+        <visual name="wall_south_visual"><geometry><box><size>7.0 0.12 2.8</size></box></geometry>
+          <material><ambient>0.8 0.8 0.78 1</ambient><diffuse>0.8 0.8 0.78 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="wall_north">
+        <pose>0 5.0 1.4 0 0 0</pose>
+        <collision name="wall_north_collision"><geometry><box><size>7.0 0.12 2.8</size></box></geometry></collision>
+        <visual name="wall_north_visual"><geometry><box><size>7.0 0.12 2.8</size></box></geometry>
+          <material><ambient>0.8 0.8 0.78 1</ambient><diffuse>0.8 0.8 0.78 1</diffuse></material>
+        </visual>
+      </link>
+
+      <link name="window_west_1">
+        <pose>-3.42 -1.5 1.6 0 0 0</pose>
+        <visual name="window_west_1_visual"><geometry><box><size>0.03 1.8 1.2</size></box></geometry>
+          <material><ambient>0.45 0.65 0.85 1</ambient><diffuse>0.45 0.65 0.85 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="window_west_2">
+        <pose>-3.42 1.5 1.6 0 0 0</pose>
+        <visual name="window_west_2_visual"><geometry><box><size>0.03 1.8 1.2</size></box></geometry>
+          <material><ambient>0.45 0.65 0.85 1</ambient><diffuse>0.45 0.65 0.85 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="window_east_1">
+        <pose>3.42 -1.5 1.6 0 0 0</pose>
+        <visual name="window_east_1_visual"><geometry><box><size>0.03 1.8 1.2</size></box></geometry>
+          <material><ambient>0.45 0.65 0.85 1</ambient><diffuse>0.45 0.65 0.85 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="window_east_2">
+        <pose>3.42 1.5 1.6 0 0 0</pose>
+        <visual name="window_east_2_visual"><geometry><box><size>0.03 1.8 1.2</size></box></geometry>
+          <material><ambient>0.45 0.65 0.85 1</ambient><diffuse>0.45 0.65 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="whiteboard">
+      <static>true</static>
+      <pose>0 4.93 1.6 0 0 0</pose>
+      <link name="board">
+        <collision name="board_collision"><geometry><box><size>4.0 0.06 1.2</size></box></geometry></collision>
+        <visual name="board_visual"><geometry><box><size>4.0 0.06 1.2</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="frame">
+        <pose>0 0.02 0 0 0 0</pose>
+        <visual name="frame_visual"><geometry><box><size>4.1 0.04 1.3</size></box></geometry>
+          <material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="teacher_desk">
+      <static>true</static>
+      <pose>0 4.0 0.375 0 0 0</pose>
+      <link name="desk">
+        <collision name="teacher_desk_collision"><geometry><box><size>1.4 0.7 0.75</size></box></geometry></collision>
+        <visual name="teacher_desk_visual"><geometry><box><size>1.4 0.7 0.75</size></box></geometry>
+          <material><ambient>0.5 0.32 0.16 1</ambient><diffuse>0.5 0.32 0.16 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  <include>
+      <uri>model://Desk</uri>
+      <name>desk_1_1</name>
+      <static>true</static>
+      <pose>-2.2 -2.0 0 0 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://VisitorChair</uri>
+      <name>chair_1_1</name>
+      <static>true</static>
+      <pose>-2.2 -2.95 0 0 0 3.1416</pose>
+    </include>
+    <include>
+      <uri>model://Desk</uri>
+      <name>desk_1_2</name>
+      <static>true</static>
+      <pose>0.0 -2.0 0 0 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://VisitorChair</uri>
+      <name>chair_1_2</name>
+      <static>true</static>
+      <pose>0.0 -2.95 0 0 0 3.1416</pose>
+    </include>
+    <include>
+      <uri>model://Desk</uri>
+      <name>desk_1_3</name>
+      <static>true</static>
+      <pose>2.2 -2.0 0 0 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://VisitorChair</uri>
+      <name>chair_1_3</name>
+      <static>true</static>
+      <pose>2.2 -2.95 0 0 0 3.1416</pose>
+    </include>
+    <include>
+      <uri>model://Desk</uri>
+      <name>desk_2_1</name>
+      <static>true</static>
+      <pose>-2.2 0.0 0 0 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://VisitorChair</uri>
+      <name>chair_2_1</name>
+      <static>true</static>
+      <pose>-2.2 -0.95 0 0 0 3.1416</pose>
+    </include>
+    <include>
+      <uri>model://Desk</uri>
+      <name>desk_2_2</name>
+      <static>true</static>
+      <pose>0.0 0.0 0 0 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://VisitorChair</uri>
+      <name>chair_2_2</name>
+      <static>true</static>
+      <pose>0.0 -0.95 0 0 0 3.1416</pose>
+    </include>
+    <include>
+      <uri>model://Desk</uri>
+      <name>desk_2_3</name>
+      <static>true</static>
+      <pose>2.2 0.0 0 0 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://VisitorChair</uri>
+      <name>chair_2_3</name>
+      <static>true</static>
+      <pose>2.2 -0.95 0 0 0 3.1416</pose>
+    </include>
+    <include>
+      <uri>model://Desk</uri>
+      <name>desk_3_1</name>
+      <static>true</static>
+      <pose>-2.2 2.0 0 0 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://VisitorChair</uri>
+      <name>chair_3_1</name>
+      <static>true</static>
+      <pose>-2.2 1.05 0 0 0 3.1416</pose>
+    </include>
+    <include>
+      <uri>model://Desk</uri>
+      <name>desk_3_2</name>
+      <static>true</static>
+      <pose>0.0 2.0 0 0 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://VisitorChair</uri>
+      <name>chair_3_2</name>
+      <static>true</static>
+      <pose>0.0 1.05 0 0 0 3.1416</pose>
+    </include>
+    <include>
+      <uri>model://Desk</uri>
+      <name>desk_3_3</name>
+      <static>true</static>
+      <pose>2.2 2.0 0 0 0 1.5708</pose>
+    </include>
+    <include>
+      <uri>model://VisitorChair</uri>
+      <name>chair_3_3</name>
+      <static>true</static>
+      <pose>2.2 1.05 0 0 0 3.1416</pose>
+    </include>
+    <model name="classroom_camera">
+      <static>true</static>
+      <pose>-3.0 -4.7 2.9 0 0.55 0.9</pose>
+      <link name="classroom_camera_link">
+        <sensor name="classroom_view" type="camera">
+          <always_on>true</always_on>
+          <update_rate>20</update_rate>
+          <visualize>false</visualize>
+          <camera>
+            <horizontal_fov>1.6</horizontal_fov>
+            <image><width>1280</width><height>720</height><format>R8G8B8</format></image>
+            <clip><near>0.05</near><far>30</far></clip>
+          </camera>
+          <plugin name="classroom_view_controller" filename="libgazebo_ros_camera.so">
+            <ros><namespace>/classroom_cam</namespace></ros>
+            <camera_name>view</camera_name>
+            <frame_name>classroom_camera_link</frame_name>
+          </plugin>
+        </sensor>
+      </link>
+    </model>
+
+    <model name="classroom_top_camera">
+      <static>true</static>
+      <pose>0 0 12.0 0 1.5708 0</pose>
+      <link name="classroom_top_link">
+        <sensor name="classroom_top_view" type="camera">
+          <always_on>true</always_on>
+          <update_rate>20</update_rate>
+          <visualize>false</visualize>
+          <camera>
+            <horizontal_fov>1.4</horizontal_fov>
+            <image><width>1280</width><height>720</height><format>R8G8B8</format></image>
+            <clip><near>0.1</near><far>40</far></clip>
+          </camera>
+          <plugin name="classroom_top_view_controller" filename="libgazebo_ros_camera.so">
+            <ros><namespace>/classroom_top</namespace></ros>
+            <camera_name>view</camera_name>
+            <frame_name>classroom_top_link</frame_name>
+          </plugin>
+        </sensor>
+      </link>
+    </model>
+
+  </world>
+</sdf>

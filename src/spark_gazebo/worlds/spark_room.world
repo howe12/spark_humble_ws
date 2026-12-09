@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="spark_room">
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <scene>
+      <ambient>0.55 0.55 0.55 1</ambient>
+      <background>0.75 0.78 0.82 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <gui>
+      <camera name="user_camera">
+        <pose>-1.2 -1.2 1.2 0 0.75 0.785</pose>
+      </camera>
+    </gui>
+
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>100</iters>
+          <sor>1.3</sor>
+        </solver>
+      </ode>
+    </physics>
+
+    <model name="room">
+      <static>true</static>
+      <link name="floor">
+        <pose>0 0 -0.01 0 0 0</pose>
+        <collision>
+          <geometry><box><size>6.4 6.4 0.02</size></box></geometry>
+        </collision>
+        <visual>
+          <geometry><box><size>6.4 6.4 0.02</size></box></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.55 0.55 0.55 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="wall_north">
+        <pose>0 3.2 0.75 0 0 0</pose>
+        <collision><geometry><box><size>6.4 0.1 1.5</size></box></geometry></collision>
+        <visual><geometry><box><size>6.4 0.1 1.5</size></box></geometry>
+          <material><ambient>0.65 0.65 0.65 1</ambient><diffuse>0.65 0.65 0.65 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="wall_south">
+        <pose>0 -3.2 0.75 0 0 0</pose>
+        <collision><geometry><box><size>6.4 0.1 1.5</size></box></geometry></collision>
+        <visual><geometry><box><size>6.4 0.1 1.5</size></box></geometry>
+          <material><ambient>0.65 0.65 0.65 1</ambient><diffuse>0.65 0.65 0.65 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="wall_east">
+        <pose>3.2 0 0.75 0 0 0</pose>
+        <collision><geometry><box><size>0.1 6.4 1.5</size></box></geometry></collision>
+        <visual><geometry><box><size>0.1 6.4 1.5</size></box></geometry>
+          <material><ambient>0.65 0.65 0.65 1</ambient><diffuse>0.65 0.65 0.65 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="wall_west">
+        <pose>-3.2 0 0.75 0 0 0</pose>
+        <collision><geometry><box><size>0.1 6.4 1.5</size></box></geometry></collision>
+        <visual><geometry><box><size>0.1 6.4 1.5</size></box></geometry>
+          <material><ambient>0.65 0.65 0.65 1</ambient><diffuse>0.65 0.65 0.65 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="table">
+      <static>true</static>
+      <pose>1.6 1.6 0.375 0 0 0</pose>
+      <link name="top">
+        <collision><geometry><box><size>0.8 0.8 0.75</size></box></geometry></collision>
+        <visual><geometry><box><size>0.8 0.8 0.75</size></box></geometry>
+          <material><ambient>0.55 0.35 0.18 1</ambient><diffuse>0.55 0.35 0.18 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="red_block">
+      <static>true</static>
+      <pose>-1.4 1.4 0.2 0 0 0.4</pose>
+      <link name="block">
+        <collision><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.8 0.1 0.1 1</ambient><diffuse>0.8 0.1 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

@@ -37,6 +37,12 @@ src/ml_basics/data/
 src/code.zip
 src/ros2_vision/vision_basics/pictures/dance.mp4
 
+# Gazebo simulation large artifacts (regenerate via slam_rtabmap.launch.py / save_rtabmap.sh)
+# GitHub rejects files >100MB — classroom_rtabmap.db is ~125MB, cloud .ply ~61MB
+src/spark_gazebo/maps/*.db
+src/spark_gazebo/maps/*.ply
+src/spark_gazebo/maps/*.pbstream
+
 # local secrets and backups
 docs/api.txt
 src/spark_app/semi_auto_match_26.zip
