@@ -1,0 +1,185 @@
+<?xml version="1.0"?>
+<robot name="spark" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:arg name="camera" default="true"/>
+
+  <!-- Simulation base: continuous wheels + passive casters -->
+  <xacro:include filename="$(find spark_gazebo)/urdf/spark_base_sim.urdf"/>
+
+  <!-- Existing SPARK body and sensors -->
+  <xacro:include filename="$(find spark_description)/urdf/stack/spark_stack.urdf"/>
+  <xacro:include filename="$(find spark_gazebo)/urdf/lidar_sim.urdf"/>
+  <xacro:include filename="$(find realsense2_description)/urdf/spark_d435_camera.urdf.xacro"/>
+
+  <!-- ===================== Diff drive ===================== -->
+  <gazebo>
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <ros>
+        <namespace>/</namespace>
+        <remapping>cmd_vel:=cmd_vel</remapping>
+        <remapping>odom:=odom</remapping>
+      </ros>
+      <update_rate>50</update_rate>
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.266</wheel_separation>
+      <wheel_diameter>0.068</wheel_diameter>
+      <max_wheel_torque>1.2</max_wheel_torque>
+      <max_wheel_acceleration>0.6</max_wheel_acceleration>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>true</publish_wheel_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+    </plugin>
+  </gazebo>
+
+  <!-- Publish wheel joint states for robot_state_publisher -->
+  <gazebo>
+    <plugin name="joint_state_publisher" filename="libgazebo_ros_joint_state_publisher.so">
+      <ros>
+        <namespace>/</namespace>
+        <remapping>~/out:=joint_states</remapping>
+      </ros>
+      <update_rate>50</update_rate>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+    </plugin>
+  </gazebo>
+
+  <!-- ===================== Friction ===================== -->
+  <gazebo reference="left_wheel_link">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>100000.0</kp>
+    <kd>10.0</kd>
+  </gazebo>
+  <gazebo reference="right_wheel_link">
+    <mu1>0.8</mu1>
+    <mu2>0.8</mu2>
+    <kp>100000.0</kp>
+    <kd>10.0</kd>
+  </gazebo>
+  <gazebo reference="caster_front_left_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+    <kp>100000.0</kp>
+    <kd>10.0</kd>
+  </gazebo>
+  <gazebo reference="caster_front_right_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+    <kp>100000.0</kp>
+    <kd>10.0</kd>
+  </gazebo>
+  <gazebo reference="caster_rear_left_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+    <kp>100000.0</kp>
+    <kd>10.0</kd>
+  </gazebo>
+  <gazebo reference="caster_rear_right_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+    <kp>100000.0</kp>
+    <kd>10.0</kd>
+  </gazebo>
+
+
+  <!-- ===================== IMU ===================== -->
+  <gazebo reference="IMU_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <plugin name="imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+        <ros>
+          <namespace>/</namespace>
+          <remapping>~/out:=imu_data</remapping>
+        </ros>
+        <initial_orientation_as_reference>false</initial_orientation_as_reference>
+        <frame_name>IMU_link</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <!-- ===================== YDLIDAR G6 ===================== -->
+  <gazebo reference="laser_frame">
+    <sensor name="ydlidar_g6" type="ray">
+      <always_on>true</always_on>
+      <update_rate>12</update_rate>
+      <visualize>false</visualize>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159265</min_angle>
+            <max_angle>3.14159265</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.10</min>
+          <max>12.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <plugin name="laserscan" filename="libgazebo_ros_ray_sensor.so">
+        <ros>
+          <namespace>/</namespace>
+          <remapping>~/out:=scan</remapping>
+        </ros>
+        <output_type>sensor_msgs/LaserScan</output_type>
+        <frame_name>laser_frame</frame_name>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <xacro:if value="$(arg camera)">
+  <!-- ===================== RealSense D435 ===================== -->
+  <gazebo reference="camera_depth_frame">
+    <sensor name="d435_depth" type="depth">
+      <always_on>true</always_on>
+      <update_rate>30</update_rate>
+      <visualize>false</visualize>
+      <camera>
+        <horizontal_fov>1.518</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.10</near>
+          <far>10.0</far>
+        </clip>
+        <depth_camera>
+        </depth_camera>
+      </camera>
+      <plugin name="d435_camera_controller" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>/camera</namespace>
+          <remapping>camera/image_raw:=color/image_raw</remapping>
+          <remapping>camera/depth/image_raw:=aligned_depth_to_color/image_raw</remapping>
+          <remapping>camera/points:=depth/color/points</remapping>
+          <remapping>camera/camera_info:=color/camera_info</remapping>
+          <remapping>camera/depth/camera_info:=aligned_depth_to_color/camera_info</remapping>
+        </ros>
+        <camera_name>camera</camera_name>
+        <frame_name>camera_depth_optical_frame</frame_name>
+        <min_depth>0.10</min_depth>
+        <max_depth>10.0</max_depth>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  </xacro:if>
+
+
+
+
+
+
+
+
+
+
+</robot>

@@ -42,6 +42,14 @@ src/ros2_vision/vision_basics/pictures/dance.mp4
 src/spark_gazebo/maps/*.db
 src/spark_gazebo/maps/*.ply
 src/spark_gazebo/maps/*.pbstream
+# ...and the same artifacts inside course/ (student/teacher/backup copies)
+src/spark_gazebo/course/**/*.db
+src/spark_gazebo/course/**/*.ply
+src/spark_gazebo/course/**/*.pbstream
+
+# Transient version snapshots made by course/apply_version.sh — never commit.
+# Each one is a full copy of urdf/config/launch/maps (~189MB each).
+src/spark_gazebo/course/.backup_*/
 
 # local secrets and backups
 docs/api.txt
