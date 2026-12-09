@@ -42,7 +42,7 @@
 
 文件：`urdf/spark_base_sim.urdf`
 
-- 左右轮 joint damping：**0.02 → 0.10**
+- 左右轮 joint damping：最终保持 **0.02**（中途试过 0.10，但转弯时 DWB 报 Failed to make progress，已回退）
 - 四个 caster joint 高度：**0.004 → 0.000 m**
 
 ```xml
@@ -64,7 +64,7 @@ caster 最低点：0.000 m
 
 文件：`urdf/spark_gazebo.urdf.xacro`
 
-- caster 摩擦：0 → **0.01**
+- caster 摩擦：保持 **0.0**（中途试过 0.01，转弯受阻，已回退）
 - caster kp：100000 → **50000**
 - caster kd：10 → **50**
 - 轮子 kd：10 → **50**
@@ -109,7 +109,18 @@ velocity_smoother:
 
 ## 7. 测试结论
 
-- 直线阶跃/斜坡：底盘 IMU pitch 约 **0.05°~0.07°**。
+- 直线阶跃/斜坡：底盘 IMU pitch 约 **0.03°**；顶部 IMU 动态约 **0.7°**，仍存在安装/姿态偏置，未用于控制反馈。
 - caster 降到地面后，侧视视频中运动平稳。
-- 顶部 IMU 仍存在姿态漂移，不能直接作为绝对 pitch。
-- 完整 4 段导航需要以本次修改后的模型重新录制。
+- 2026-12-09 完整 4 段导航：全部成功。
+
+```text
+goal 0 (2.9, 3.0)    SUCCEEDED  约 42.7 s
+goal 1 (0.0, 3.0)    SUCCEEDED  约 14.5 s
+goal 2 (2.9, -4.2)   SUCCEEDED  约 44.2 s
+goal 3 (0.0, -4.2)   SUCCEEDED  约 13.8 s
+```
+
+- 日志中 `Goal failed / Collision Ahead / No valid / Failed to make` 计数为 **0**。
+- 最终位姿约 `(0.21, -4.27)`。
+- 录屏：顶视 `plan5_top_140.mp4`（本次未启动 RViz 录屏）。
+- 测试中发现：轮子 damping 0.10 或 caster 摩擦 0.01 会导致 DWB 转弯时无法推进；最终回退到轮子 damping 0.02、caster 摩擦 0.0，导航恢复正常。

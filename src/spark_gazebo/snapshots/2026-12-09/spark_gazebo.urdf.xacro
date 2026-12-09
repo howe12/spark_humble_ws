@@ -60,26 +60,26 @@
     <kd>50.0</kd>
   </gazebo>
   <gazebo reference="caster_front_left_link">
-    <mu1>0.01</mu1>
-    <mu2>0.01</mu2>
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
     <kp>50000.0</kp>
     <kd>50.0</kd>
   </gazebo>
   <gazebo reference="caster_front_right_link">
-    <mu1>0.01</mu1>
-    <mu2>0.01</mu2>
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
     <kp>50000.0</kp>
     <kd>50.0</kd>
   </gazebo>
   <gazebo reference="caster_rear_left_link">
-    <mu1>0.01</mu1>
-    <mu2>0.01</mu2>
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
     <kp>50000.0</kp>
     <kd>50.0</kd>
   </gazebo>
   <gazebo reference="caster_rear_right_link">
-    <mu1>0.01</mu1>
-    <mu2>0.01</mu2>
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
     <kp>50000.0</kp>
     <kd>50.0</kd>
   </gazebo>
