@@ -130,6 +130,32 @@ tail -30 ~/.gazebo/ogre.log
 pgrep -af 'gzserver|gzclient|rviz2'
 ```
 
+## Gazebo 初始视角
+
+`worlds/spark_classroom.world` 已加入：
+
+```xml
+<gui fullscreen="0">
+  <camera name="user_camera">
+    <pose>0 -8 8 0 0.75 1.5708</pose>
+    <view_controller>orbit</view_controller>
+  </camera>
+</gui>
+```
+
+含义：
+
+```text
+x=0, y=-8, z=8
+roll=0, pitch=0.75, yaw=1.5708
+```
+
+如果 Gazebo 仍使用旧视角，退出 Gazebo 后删除/备份：
+
+```bash
+mv ~/.gazebo/gui.ini ~/.gazebo/gui.ini.bak
+```
+
 ## 崩溃排查：gzserver 退出码对照
 
 `gzserver` 异常退出时，先看退出码，它们含义完全不同：

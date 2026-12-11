@@ -21,7 +21,9 @@ pkill -INT -x robot_state_publisher 2>/dev/null || true
 
 if [ "$MODE" = "all" ]; then
   # All ROS 2 launch files, Nav2, RViz, teleop, nodes, CLI tools.
-  pkill -INT -f "/opt/ros/humble/" 2>/dev/null || true
+  pkill -INT -f "/opt/ros/humble/lib/" 2>/dev/null || true
+  pkill -INT -f "ros2 launch" 2>/dev/null || true
+  pkill -INT -f "ros2 run" 2>/dev/null || true
 else
   # Sim-only: just the launch/spawn helpers.
   pkill -INT -f "ros2 launch spark_gazebo" 2>/dev/null || true
@@ -39,7 +41,9 @@ for name in gzclient gzserver robot_state_publisher; do
 done
 
 if [ "$MODE" = "all" ]; then
-  pkill -9 -f "/opt/ros/humble/" 2>/dev/null || true
+  pkill -9 -f "/opt/ros/humble/lib/" 2>/dev/null || true
+  pkill -9 -f "ros2 launch" 2>/dev/null || true
+  pkill -9 -f "ros2 run" 2>/dev/null || true
 else
   pkill -9 -f "ros2 launch spark_gazebo" 2>/dev/null || true
   pkill -9 -f "spawn_entity.py" 2>/dev/null || true
