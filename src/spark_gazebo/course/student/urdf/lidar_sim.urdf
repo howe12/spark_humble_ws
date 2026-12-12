@@ -30,13 +30,16 @@
           rgba="0.64706 0.61961 0.58824 1" />
       </material>
     </visual>
+    <!-- collision 用 box 代替 mesh：ODE 物理引擎对 mesh(trimesh) 碰撞体有已知的
+         segfault 问题（2026-12-09 实测：gzserver 退出码 -11，kern.log 记录
+         segfault in libgazebo_ode.so.11.10.2）。box 尺寸取自 ydlidar.dae 的 AABB。 -->
     <collision>
       <origin
-        xyz="0 0 0"
+        xyz="-0.003964 0 0.02101"
         rpy="0 0 0" />
       <geometry>
-        <mesh
-          filename="package://ydlidar_ros2_driver/meshes/ydlidar.dae" />
+        <box
+          size="0.083183 0.075219 0.042854" />
       </geometry>
     </collision>
   </link>

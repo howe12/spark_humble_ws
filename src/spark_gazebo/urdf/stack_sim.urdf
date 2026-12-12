@@ -3,18 +3,33 @@
   spark stack (simulation variant)
 
   与 spark_description/urdf/stack/spark_stack.urdf 的区别：
-  collision 用 box 代替 mesh。
+  collision 用【按零件拆分的凸 box】代替 mesh。
 
-  原因：Gazebo Classic 11 的 ODE 物理引擎在处理 mesh 碰撞体时会偶发 segfault
-  （2026-12-09 实测：gzserver 启动后退出码 -11，kern.log 记录
-  "segfault ... in libgazebo_ode.so.11.10.2"）。把机器人身上所有 mesh collision
-  换成 box/cylinder/sphere 后，实测 3/3 次启动不再崩溃。
+  背景：
+  1) 最初直接用 mesh collision，但 Gazebo Classic 11 的 ODE 物理引擎处理 mesh
+     碰撞体时会偶发 segfault（2026-12-09 实测：gzserver 启动后退出码 -11，
+     kern.log 记录 "segfault ... in libgazebo_ode.so.11.10.2"）。
+  2) 当时的修法是把整个躯干换成【一个实心 AABB box】，segfault 确实消失了
+     （3/3 次启动不崩），但引入了一个更隐蔽的副作用：
+     仿真激光位于 base_link z = 0.08(lidar_link_joint) + 0.03172(laser_joint)
+     = 0.11172 m，而这个实心 box 在 stack 坐标系里占 z ∈ [0.071, 0.678]，
+     x ∈ [-0.1354, 0.1342], y ∈ [-0.1444, 0.1444] —— 激光原点被封在躯干内部。
+
+     实测后果：/scan 全部 720 束都落在 0.134~0.198 m（正好是 box 内壁到原点的
+     距离），SLAM 只能画出机器人自己躯干的内腔（6×5 格 = 0.30×0.25 m），
+     画不出教室。
+
+  本次修法：把 spark_stack.DAE 的 86 个零件各自拆成轴对齐 box（凸包，ODE 不
+  需要 trimesh，不会 segfault），保留 mesh 时代的【镂空】结构。
+  在 z = 0.11172 高度上，原 mesh 只有 6 根细立柱穿过（遮挡约 6% 方位），
+  94% 的方位畅通可以看到教室 —— 与真机（mesh collision）以及 2026-12-09
+  14:12 用 mesh 时代配置建出的真实教室地图（classroom_2d.pgm 等）一致。
+
+  碰撞体数据由 scripts/gen_stack_collision.py 从 DAE 自动生成：
+  COLLADA 注意：<matrix> 是【列主序】；<vertices> 的 input 无 id，需按
+  vertices-id → POSITION source 映射；文件单位为毫米（×0.001 得米）。
 
   真机侧 spark_stack.urdf 保持原样（mesh collision），不受影响。
-
-  box 尺寸/原点取自 spark_stack.DAE 的 AABB：
-    size  = [0.269586 0.288768 0.607]
-    center= [-0.000559 0 0.3745]
 -->
 <robot
   name="spark_stack">
@@ -41,13 +56,330 @@
       </geometry>
 
     </visual>
-    <!-- collision: box 代替 mesh，避免 ODE 物理引擎 segfault -->
-    <collision>
+    <!-- collision: 按 DAE 零件拆分的凸 box —— 保留镂空，激光能看出去；
+         全部是 box/凸体，不触发 ODE 的 mesh(trimesh) segfault。 -->
+    <collision name="stack_col_00">
       <origin
-        xyz="-0.000559 0 0.3745"
+        xyz="0.010000 0.101500 0.407500"
         rpy="0 0 0" />
       <geometry>
-        <box size="0.269586 0.288768 0.607" />
+        <box
+          size="0.213648 0.005000 0.541000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_01">
+      <origin
+        xyz="0.010000 -0.101500 0.407500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.213648 0.005000 0.541000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_02">
+      <origin
+        xyz="0.000000 0.000000 0.134500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.268468 0.288768 0.005000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_03">
+      <origin
+        xyz="0.010000 0.000000 0.627500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.213648 0.198000 0.005000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_04">
+      <origin
+        xyz="0.114324 0.000000 0.425000"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.005000 0.198000 0.170000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_05">
+      <origin
+        xyz="-0.115500 0.000000 0.139500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.025000 0.060000 0.005000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_06">
+      <origin
+        xyz="-0.130500 0.000000 0.149500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.005000 0.060000 0.025000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_07">
+      <origin
+        xyz="-0.069074 -0.093000 0.619000"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.015500 0.028000 0.028000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_08">
+      <origin
+        xyz="-0.069074 0.093000 0.619000"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.015500 0.028000 0.028000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_09">
+      <origin
+        xyz="0.105824 -0.093000 0.499750"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.028000 0.028000 0.015500" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_10">
+      <origin
+        xyz="0.105824 0.093000 0.499750"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.028000 0.028000 0.015500" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_11">
+      <origin
+        xyz="0.107074 -0.093000 0.619000"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.015500 0.028000 0.028000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_12">
+      <origin
+        xyz="0.107074 0.093000 0.619000"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.015500 0.028000 0.028000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_13">
+      <origin
+        xyz="-0.000802 0.093000 0.143000"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.015500 0.028000 0.028000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_14">
+      <origin
+        xyz="-0.000802 -0.093000 0.143000"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.015500 0.028000 0.028000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_15">
+      <origin
+        xyz="-0.071302 -0.093000 0.143000"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.015500 0.028000 0.028000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_16">
+      <origin
+        xyz="-0.071302 0.093000 0.143000"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.015500 0.028000 0.028000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_17">
+      <origin
+        xyz="0.105824 0.093000 0.350250"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.028000 0.028000 0.015500" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_18">
+      <origin
+        xyz="0.105824 -0.093000 0.350250"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.028000 0.028000 0.015500" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_19">
+      <origin
+        xyz="0.000000 -0.130000 0.101500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.007000 0.006062 0.061000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_20">
+      <origin
+        xyz="0.000000 0.130000 0.101500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.007000 0.006062 0.061000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_21">
+      <origin
+        xyz="-0.112583 0.065000 0.101500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.007000 0.006062 0.061000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_22">
+      <origin
+        xyz="0.112583 0.065000 0.101500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.007000 0.006062 0.061000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_23">
+      <origin
+        xyz="0.112583 -0.065000 0.101500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.007000 0.006062 0.061000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_24">
+      <origin
+        xyz="-0.112583 -0.065000 0.101500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.007000 0.006062 0.061000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_25">
+      <origin
+        xyz="-0.129426 -0.025000 0.139500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.011852 0.005000 0.005000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_26">
+      <origin
+        xyz="-0.129426 0.025000 0.139500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.011852 0.005000 0.005000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_27">
+      <origin
+        xyz="-0.129426 0.000000 0.139500"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.011852 0.005000 0.005000" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_28">
+      <origin
+        xyz="0.112583 -0.065000 0.138400"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.008000 0.008000 0.003200" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_29">
+      <origin
+        xyz="-0.112583 -0.065000 0.138400"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.008000 0.008000 0.003200" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_30">
+      <origin
+        xyz="-0.112583 0.065000 0.138400"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.008000 0.008000 0.003200" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_31">
+      <origin
+        xyz="0.112583 0.065000 0.138400"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.008000 0.008000 0.003200" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_32">
+      <origin
+        xyz="0.000000 0.130000 0.138400"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.008000 0.008000 0.003200" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_33">
+      <origin
+        xyz="0.000000 -0.130000 0.138400"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.008000 0.008000 0.003200" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_34">
+      <origin
+        xyz="-0.115500 0.022000 0.130400"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.008083 0.007000 0.003200" />
+      </geometry>
+    </collision>
+    <collision name="stack_col_35">
+      <origin
+        xyz="-0.115500 -0.022000 0.130400"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.008083 0.007000 0.003200" />
       </geometry>
     </collision>
 
