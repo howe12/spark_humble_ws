@@ -156,6 +156,43 @@ roll=0, pitch=0.75, yaw=1.5708
 mv ~/.gazebo/gui.ini ~/.gazebo/gui.ini.bak
 ```
 
+## 一键启动仿真 + SLAM
+
+```bash
+ros2 launch spark_gazebo slam_2d_with_sim.launch.py
+```
+
+默认：
+
+```text
+Gazebo 教室场景
+slam_toolbox 2D
+RViz 地图视图
+teleop 终端
+```
+
+常用参数：
+
+```bash
+ros2 launch spark_gazebo slam_2d_with_sim.launch.py \
+  gui:=false slam_rviz:=false teleop:=false \
+  world:=$(ros2 pkg prefix spark_gazebo)/share/spark_gazebo/worlds/spark_classroom.world
+```
+
+启动后检查：
+
+```bash
+ros2 node list | grep -E 'slam|gazebo'
+ros2 topic hz /scan
+ros2 topic echo /map --once
+```
+
+然后运行：
+
+```bash
+ros2 run spark_gazebo drive_classroom_loop.py
+```
+
 ## 崩溃排查：gzserver 退出码对照
 
 `gzserver` 异常退出时，先看退出码，它们含义完全不同：
@@ -185,9 +222,23 @@ gzserver[...]: segfault at ... in libgazebo_ode.so.11.10.2
 
 处理方式：仿真侧所有 mesh collision 换成 box/cylinder/sphere。
 
-- `urdf/stack_sim.urdf`（新增，仿真专用）：`spark_stack` 的 collision 用 box
+- `urdf/stack_sim.urdf`（仿真专用）：`spark_stack` 的 collision 用 box
 - `urdf/lidar_sim.urdf`：`lidar_link` 的 collision 用 box
-- box 尺寸取自对应 DAE 的 AABB，`spark_description` 里的真机 `spark_stack.urdf` **保持原样**
+- `spark_description` 里的真机 `spark_stack.urdf` **保持原样**（真机用 mesh collision）
+
+⚠️ **不要用「整个 DAE 的 AABB 一个实心 box」代替 mesh** —— 那会把仿真激光封在躯干内部。
+
+激光原点 = `base_link` z = 0.08（lidar_link_joint）+ 0.03172（laser_joint）= **0.11172 m**，
+而躯干实心 box 在 base_link 占 z ∈ [0.071, 0.678] → 激光原点严格在盒内，
+`/scan` 全部落在 0.13~0.20 m，`/map` 只剩 **6×5 格（0.30×0.25 m）** —— 那是机器人自己的内腔，不是房间。
+
+正确做法是 **per-part 凸 box**：用脚本从 DAE 自动拆分（86 零件 → 36 box，镂空率 95.6%，
+720 束激光 94.2% 方位畅通），既避开 trimesh 的 -11 segfault，又保留 mesh 时代的镂空结构。
+
+```bash
+cd ~/Music/spark_humble
+python3 src/spark_gazebo/scripts/gen_stack_collision.py   # 打印 per-part box 列表
+```
 
 改完重新编译并确认生效：
 

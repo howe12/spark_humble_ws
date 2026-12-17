@@ -208,6 +208,28 @@ ros2 topic echo /amcl_pose --once
 
 ## 5. SLAM
 
+### 5.0 一键启动仿真 + SLAM
+
+```bash
+ros2 launch spark_gazebo slam_2d_with_sim.launch.py
+```
+
+默认启动 Gazebo 教室、slam_toolbox、RViz 地图视图和 teleop。  
+不需要 RViz 时：
+
+```bash
+ros2 launch spark_gazebo slam_2d_with_sim.launch.py \
+  gui:=false slam_rviz:=false teleop:=false
+```
+
+启动后直接运行：
+
+```bash
+ros2 run spark_gazebo drive_classroom_loop.py
+```
+
+下面是分开启动的方式，便于单独排查。
+
 ### 5.1 slam_toolbox 2D
 
 终端 1：
