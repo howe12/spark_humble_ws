@@ -73,6 +73,14 @@ def generate_launch_description():
         description='Whether to start_bringup_rviz'
     ))   
     declared_arguments.append(DeclareLaunchArgument(
+        'start_description_rviz',
+        default_value='false',
+        choices=['true', 'false'],
+        description='Whether the inner spark_description launch starts its own RViz. '
+                    'Default false because this launch already starts an RViz via '
+                    'start_bringup_rviz; set true to get a second one.'
+    ))   
+    declared_arguments.append(DeclareLaunchArgument(
         'frame_prefix',
         default_value='',
         description='TF frame prefix for multi-robot (e.g. "robot1/"). Empty for single-robot.'
@@ -89,6 +97,7 @@ def generate_launch_description():
     lidar_type_tel = LaunchConfiguration('lidar_type_tel')
     dp_rgist = LaunchConfiguration('dp_rgist')
     start_bringup_rviz = LaunchConfiguration('start_bringup_rviz')
+    start_description_rviz = LaunchConfiguration('start_description_rviz')
     namespace = LaunchConfiguration('namespace')
     frame_prefix = LaunchConfiguration('frame_prefix')
     # use_namespace = PythonExpression(["'True' if '", namespace, "' != '' else 'False'"])
@@ -102,7 +111,7 @@ def generate_launch_description():
             launch_arguments={  'camera_type_tel': camera_type_tel,
                                 'lidar_type_tel': lidar_type_tel,
                                 'enable_arm_tel': enable_arm_tel,
-                                'start_description_rviz' : 'false',
+                                'start_description_rviz' : start_description_rviz,
                                 'arm_type_tel': arm_type_tel,
                                 'namespace': namespace,
                                 'frame_prefix': frame_prefix}.items())
