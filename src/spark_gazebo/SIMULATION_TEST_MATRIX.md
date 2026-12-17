@@ -222,6 +222,12 @@ ros2 launch spark_gazebo slam_2d_with_sim.launch.py \
   gui:=false slam_rviz:=false teleop:=false
 ```
 
+想同时看机器人模型 / TF（另一个 RViz）时加 `rviz:=true`：
+
+```bash
+ros2 launch spark_gazebo slam_2d_with_sim.launch.py rviz:=true
+```
+
 启动后直接运行：
 
 ```bash

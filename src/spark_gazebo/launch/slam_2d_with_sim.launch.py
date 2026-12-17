@@ -25,6 +25,7 @@ def generate_launch_description():
     world = LaunchConfiguration('world')
     gui = LaunchConfiguration('gui')
     slam_rviz_enabled = LaunchConfiguration('slam_rviz')
+    robot_rviz = LaunchConfiguration('rviz')
     teleop = LaunchConfiguration('teleop')
     camera = LaunchConfiguration('camera')
     verbose = LaunchConfiguration('verbose')
@@ -39,6 +40,9 @@ def generate_launch_description():
                               description='Start gzclient'),
         DeclareLaunchArgument('slam_rviz', default_value='true',
                               description='Start RViz with the SLAM map view'),
+        DeclareLaunchArgument('rviz', default_value='false',
+                              description='Also start RViz2 with the robot model/TF '
+                                          '(from spark_gazebo.launch.py)'),
         DeclareLaunchArgument('teleop', default_value='true',
                               description='Open a keyboard teleop terminal'),
         DeclareLaunchArgument('camera', default_value='false',
@@ -55,7 +59,7 @@ def generate_launch_description():
         launch_arguments={
             'world': world,
             'gui': gui,
-            'rviz': 'false',  # use the SLAM RViz below instead
+            'rviz': robot_rviz,  # SLAM map RViz is started separately below
             'teleop': teleop,
             'camera': camera,
             'verbose': verbose,

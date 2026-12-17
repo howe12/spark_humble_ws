@@ -179,6 +179,19 @@ ros2 launch spark_gazebo slam_2d_with_sim.launch.py \
   world:=$(ros2 pkg prefix spark_gazebo)/share/spark_gazebo/worlds/spark_classroom.world
 ```
 
+参数说明：
+
+| 参数 | 默认 | 作用 |
+|---|---|---|
+| `slam_rviz` | `true` | SLAM 地图视图 RViz（用 `nav2_classroom.rviz`） |
+| `rviz` | `false` | 机器人模型 / TF 的 RViz（来自 `spark_gazebo.launch.py`），要才开 |
+| `gui` | `false` | gzclient 图形界面 |
+| `teleop` | `true` | 键盘遥控终端 |
+| `camera` | `false` | 仿真 D435 深度相机 |
+
+> ⚠️ `rviz` 和 `slam_rviz` 是**两个不同的 RViz**：前者看机器人模型和 TF（`spark_description/rviz/urdf.rviz`），
+> 后者看 SLAM 地图（`spark_gazebo/rviz/nav2_classroom.rviz`）。默认只开 `slam_rviz`。
+
 启动后检查：
 
 ```bash
